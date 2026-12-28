@@ -1,12 +1,20 @@
-<img src="docs/logo.svg" width="128" alt="Irokira logo: a ring filling up around a sparkle">
+<p align="center">
+  <img src="docs/banner.png" width="880" alt="Irokira: shiny counter for Pokémon Ultra Sun and Ultra Moon">
+</p>
 
-# Irokira
+<p align="center">
+  <a href="https://github.com/X-Baxinator-X/irokira/releases/latest"><img src="https://img.shields.io/github/v/release/X-Baxinator-X/irokira?color=c49a1a" alt="Latest version"></a>
+  <a href="https://github.com/X-Baxinator-X/irokira/releases"><img src="https://img.shields.io/github/downloads/X-Baxinator-X/irokira/total?color=3b4274" alt="Downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/X-Baxinator-X/irokira?color=3b4274" alt="License"></a>
+</p>
 
-Shiny counter for Pokémon Ultra Sun and Ultra Moon. Available in English and German.
+<p align="center">
+  <b><a href="#english">English</a> · <a href="#deutsch">Deutsch</a></b>
+</p>
 
-**[English](#english)** · **[Deutsch](#deutsch)**
-
-![Counter in the game, button panel on the touch screen](docs/screenshot.png)
+<p align="center">
+  <img src="docs/screenshot.png" alt="Counter in the game, button panel on the touch screen">
+</p>
 
 # English
 
@@ -353,7 +361,7 @@ The plugin was written with the help of Claude Code.
 
 This is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company. Pokémon and the names of Pokémon are trademarks of their owners. The project contains no game files. Use it at your own risk.
 
-[Back to top / nach oben](#irokira)
+[Back to top / nach oben](#readme)
 
 ---
 
@@ -711,4 +719,4 @@ Das Plugin ist mit Hilfe von Claude Code entstanden.
 
 Das ist ein inoffizielles Fanprojekt. Es steht in keiner Verbindung zu Nintendo, Game Freak, Creatures oder The Pokémon Company. Pokémon und die Namen der Pokémon sind Marken ihrer Inhaber. Das Projekt enthält keine Spieldateien. Benutzung auf eigene Gefahr.
 
-[Back to top / nach oben](#irokira)
+[Back to top / nach oben](#readme)
