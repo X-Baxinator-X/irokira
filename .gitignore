@@ -1,0 +1,7 @@
+release/
+debug/
+*.elf
+*.3gx
+obs/values/
+obs/werte/
+__pycache__/
