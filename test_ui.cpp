@@ -38,6 +38,12 @@ struct Screen
 struct OSD { static float GetTextWidth(bool, const std::string &s) { return s.size() * 7.5f; } }; // estimated
 #include "Sources/ui.hpp"
 
+static void TopLeft(const std::string &extra, u32 count)
+{
+    // the assert in Screen fails if anything lies further right
+    ui::Strip(Screen{136}, 0, "Kette 255", count, "1/4096", extra, 0.5, false);
+}
+
 int main()
 {
     Screen top{400}, bottom{320};
@@ -53,12 +59,23 @@ int main()
     ui::g_english = true;
     image("panel-english", 320);
     ui::Panel(bottom, "Virizion", 1307, "1/1366", "16.6% by now", "62/h", "21:04 h", "Target 380  Phase 2: 57", true, ui::NONE);
+    // At the top left nothing may reach the first opponent's name (pixel 136)
+    image("strip", 400);
+    TopLeft("", 38);
+    TopLeft("Alle 9999  Phase 12: 9999", 9999);
+    TopLeft("Shiny Schillerpin12\nbei 99999", 99999);
+    ui::Counter(Screen{136}, 0, "Iscalar", 9999, "Kette 255  1/4096", "Alle 9999  Phase 12: 9999", 0.5, Color::White);
+    assert(ui::Wrap("").empty() && ui::Wrap("Alle 131  Phase 2: 9").size() == 1 && ui::Wrap("Alle 9999  Phase 12: 9999").size() == 2);
+    assert(ui::Wrap("Shiny Inkay\nat 38")[0] == "Shiny Inkay at 38" && ui::Wrap("Shiny Iscalar\nbei 1307")[1] == "bei 1307");
+
     // Edge cases: empty, long name (40 characters), largest number, all corners
     for (int e = 0; e < 4; e++)
     {
         image("edge-case", 400);
         ui::Counter(top, e, std::string(40, 'W'), 4294967295u, "", "Ziel 4294967295  Phase 4294967295: 4294967295", 1.0, ui::GOLD);
         ui::Counter(top, e, "", 0, "1/4096", "", 0.0, ui::GOLD);
+        ui::Strip(top, e, std::string(40, 'W'), 4294967295u, "1/4096", "Ziel 4294967295  Phase 4294967295: 4294967295", 1.0, true);
+        ui::Strip(top, e, "", 0, "", "", 0.0, true);
     }
     for (int i = 0; i < ui::NONE; i++)
         assert(ui::Hit(ui::KEYS[i].x, ui::KEYS[i].y) == i);

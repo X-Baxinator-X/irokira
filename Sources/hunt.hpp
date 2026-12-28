@@ -40,12 +40,12 @@ namespace hunt
         uint64_t    last = 0;        // time of the last encounter, 0 = do not measure
     };
 
-    // USUM: 1 roll, Shiny Charm +2, Masuda +6, SOS chain 11-20 +4, 21-30 +8, from 31 +12
+    // USUM: 1 roll, Shiny Charm +2, Masuda +5, SOS chain 11-20 +4, 21-30 +8, from 31 +12
     inline int Rolls(const Hunt &h, uint8_t chain)
     {
         int r = 1 + (h.charm ? 2 : 0);
         if (h.type == TYPE_MASUDA)
-            r += 6;
+            r += 5;
         if (h.type == TYPE_SOS)
         {
             if (chain >= 31)      r += 12;
@@ -54,6 +54,24 @@ namespace hunt
         }
         return r;
     }
+
+    // The game only resets its chain counter some time after a battle has started, until
+    // then it holds the last battle or garbage. So it is only valid from the first
+    // helper on. When a helper appears it still holds the helpers before it, and the
+    // game rolls with that value; shortly after it goes up by one
+    struct SosChain
+    {
+        bool    valid = false;
+        uint8_t length = 0;
+
+        void Encounter(bool helper, uint8_t raw)
+        {
+            valid = helper;
+            length = helper ? raw : 0;
+        }
+
+        void Update(bool inBattle, uint8_t raw) { Encounter(valid && inBattle, raw); }
+    };
 
     inline double ShinyChance(const Hunt &h, uint8_t chain)
     {
@@ -116,6 +134,47 @@ namespace hunt
         h.shinySpecies = species;
         h.miss = 1.0;
     }
+
+    // A shiny is known as soon as its data is loaded, before it can be seen. Until it
+    // is revealed, the display keeps everything that would give it away. Saving does not wait
+    struct Veil
+    {
+        bool on = false, battle = false;
+        int  gone = 0;
+        Hunt before;
+
+        void Hide(const Hunt &h) // call before FoundShiny
+        {
+            if (on)
+                return;
+            on = true;
+            battle = false;
+            gone = 0;
+            before = h;
+        }
+
+        // Fallback: at the latest one second (10 checks) after the battle
+        void Update(bool inBattle)
+        {
+            battle |= inBattle;
+            gone = inBattle ? 0 : gone + 1;
+            if (battle && gone >= 10)
+                on = false;
+        }
+
+        Hunt View(Hunt h) const
+        {
+            if (on)
+            {
+                h.phase = before.phase;
+                h.phaseStart = before.phaseStart;
+                h.shinyAt = before.shinyAt;
+                h.shinySpecies = before.shinySpecies;
+                h.miss = before.miss;
+            }
+            return h;
+        }
+    };
 
     // Seconds since 1900, as osGetTime returns them, as "27.12.2026 23:24"
     inline std::string DateText(uint64_t t)

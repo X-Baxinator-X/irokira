@@ -92,9 +92,61 @@ int main()
     g.target = 0;
     assert(Shown(g) == 34);
 
+    // Masuda since gen 6: 1/683, with the Shiny Charm 1/512
+    Hunt e; e.type = TYPE_MASUDA;
+    assert(Rolls(e, 0) == 6);
+    e.charm = true;
+    assert(Rolls(e, 0) == 8);
+
     // SOS levels
     Hunt s; s.type = TYPE_SOS;
     assert(Rolls(s, 10) == 1 && Rolls(s, 11) == 5 && Rolls(s, 20) == 5 && Rolls(s, 21) == 9
            && Rolls(s, 30) == 9 && Rolls(s, 31) == 13 && Rolls(s, 255) == 13);
+
+    // SOS chain: garbage before the first helper, follows the game until the battle ends
+    SosChain c;
+    c.Update(true, 147);
+    c.Encounter(false, 147);
+    assert(c.length == 0);
+    c.Update(true, 147);
+    assert(c.length == 0);
+    c.Encounter(true, 0);
+    assert(c.length == 0);
+    c.Update(true, 1);
+    assert(c.length == 1);
+    c.Encounter(true, 11); // the helper itself is counted with the value from before it
+    assert(c.length == 11);
+    c.Update(true, 12);
+    assert(c.length == 12);
+    c.Update(false, 12);
+    assert(c.length == 0);
+    c.Update(true, 12); // next battle, rest of the last one
+    assert(c.length == 0);
+    c.Encounter(true, 5);
+    c.Encounter(false, 5); // new original without a gap between the battles
+    assert(c.length == 0);
+
+    // -1 with the chain of the last encounter restores the probability across a level
+    s.count = s.hits = 0;
+    CountUp(s, 10, true, 0);
+    CountDown(s, 10, true);
+    assert(s.count == 0 && Near(s.miss, 1));
+
+    // A shiny stays hidden until the battle is over, but encounters still count
+    Hunt q;
+    q.target = 686;
+    CountUp(q, 0, true, 0);
+    Veil v;
+    v.Hide(q);
+    const double miss = q.miss;
+    FoundShiny(q, 686);
+    v.Update(false); // the data is there before the battle starts
+    CountUp(q, 0, true, 0);
+    v.Update(true);
+    for (int i = 0; i < 9; i++)
+        v.Update(false);
+    assert(v.View(q).shinyAt == 0 && v.View(q).phase == 1 && v.View(q).miss == miss && Shown(v.View(q)) == 2);
+    v.Update(false);
+    assert(v.View(q).shinyAt == 1 && v.View(q).phase == 2);
     puts("ok");
 }

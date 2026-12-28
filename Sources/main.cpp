@@ -2,7 +2,7 @@
 // Counts wild encounters automatically, shows the shiny odds and the SOS chain.
 // Not a cheat: Pokemon and save data are only read. What it changes in the game:
 // waiting for the screen refresh (FixFlicker), hiding the shortcuts (HookPad),
-// freeing the radio for OBS (HookUds) and, in the emulator only, exiting (HookAppJump).
+// freeing the radio for OBS (HookUds), noticing the shiny animation (HookRare) and, in the emulator only, exiting (HookAppJump).
 
 #include <3ds.h>
 #include "CTRPluginFramework.hpp"
@@ -56,6 +56,7 @@ namespace CTRPluginFramework
     static const u32 WILD_SLOTS      = 4;
     static const u32 ADDR_SOS_HELPER = 0x30039888; // last helper that was called, PK7 (from 3DSShinyHunter)
     static const u32 ADDR_SOS_CHAIN  = 0x300397F9; // u8
+    static const u32 ADDR_BATTLE     = 0x30000158; // u32 0x40001 and u8 3 at +0x28: in battle (from AlolanCTRPluginFramework)
     static const u32 ADDR_KEY_ITEMS  = 0x33011FE0; // key items, one u32 each: bits 0-9 number, 10-19 amount
     static const u32 KEY_ITEMS = 198, SHINY_CHARM = 632;
     static const u32 ADDR_TRAINER_ID = 0x33012818; // u32 TID/SID, 0 until a save is loaded
@@ -95,12 +96,13 @@ namespace CTRPluginFramework
 
     static std::vector<Hunt> g_hunts;
     static int  g_active = -1;
-    static int  g_overlayMode = 1;  // 0 = off, 1 = line, 2 = big number
-    static int  g_corner = 1;       // 0 = top left, 1 = top right, 2 = bottom left, 3 = bottom right
+    static int  g_overlayMode = 1;  // 0 = off, 1 = flat bar, 2 = big number
+    static int  g_corner = 0;       // 0 = top left (free in battle), 1 = top right, 2 = bottom left, 3 = bottom right
     static bool g_paused = false;
     static MenuEntry *g_counter = nullptr;
     static bool g_lastHit = true;   // was the last encounter the target? Needed for -1
     static bool g_memOk = false;
+    static bool g_rightVersion = false; // game with update 1.2
     static bool g_saveLocked = false; // hunts.txt could not be read, do not overwrite it
     static bool g_charm = false;    // Shiny Charm in the bag
     static bool g_ingame = false;   // save loaded? No counter before that (it flickers while loading)
@@ -108,7 +110,10 @@ namespace CTRPluginFramework
     static u32  g_seen[16] = {0};   // encryption constants seen last
     static int  g_seenPos = 0;
     static u16  g_lastSpecies = 0;
-    static u8   g_chain = 0;        // SOS chain, only read from the game during an encounter
+    static SosChain g_chain;        // for the counter and the odds
+    static u8   g_lastChain = 0;    // chain the last encounter was counted with. Needed for -1
+
+    static Veil g_veil;             // hides a shiny until the player can see it
 
     static Hunt *Active(void)
     {
@@ -131,6 +136,8 @@ namespace CTRPluginFramework
     {
         g_active = hunt;
         g_lastHit = true;
+        g_lastChain = 0;
+        g_veil.on = false;
         SetPaused(false);
     }
 
@@ -313,9 +320,9 @@ namespace CTRPluginFramework
     static void CountByHand(Hunt &h, bool up)
     {
         if (up)
-            CountUp(h, g_chain, true, Now());
+            CountUp(h, g_lastChain = g_chain.length, true, Now());
         else
-            CountDown(h, g_chain, g_lastHit);
+            CountDown(h, g_lastChain, g_lastHit);
         g_lastHit = true;
         Save();
     }
@@ -332,11 +339,13 @@ namespace CTRPluginFramework
         }
 
         g_lastHit = IsTarget(*h, info.species);
-        CountUp(*h, g_chain, g_lastHit, Now());
+        CountUp(*h, g_lastChain = g_chain.length, g_lastHit, Now());
 
         if (info.shiny)
         {
             Archive(FindLine(DateText(Now()), SpeciesName(info.species), h));
+            g_veil.Hide(*h);
+            Log("shiny hidden");
             FoundShiny(*h, info.species);
         }
         Save();
@@ -355,8 +364,60 @@ namespace CTRPluginFramework
             h->charm = g_charm;
     }
 
+    // Strings that are only there with update 1.2 (from PokeReader)
+    static bool HasUpdate(void)
+    {
+        const u32 sun = 0x3E5884, moon = 0x3E5888;
+        return Process::CheckAddress(moon + 15, MEMPERM_READ)
+            && (memcmp((const void *)sun, "fnCAH3KrGIl9dgSd", 16) == 0 || memcmp((const void *)moon, "b3Gq6LF6EqE1bvKy", 16) == 0);
+    }
+
+    static bool InBattle(void)
+    {
+        u32 state = 0;
+        u8 sub = 0;
+        return Process::Read32(ADDR_BATTLE, state) && state == 0x40001
+            && Process::Read8(ADDR_BATTLE + 0x28, sub) && sub == 3;
+    }
+
+    // CoreParam::IsRare. The battle asks it in three places. Two of them decide whether the
+    // sparkle animation starts and are recognized by the code after the call, because the
+    // battle module is loaded to a different address every time. Addresses: update 1.2
+    static const u32 IS_RARE = 0x3239F4;
+    static Hook g_rareHook;
+    static volatile bool g_sparkle = false;
+
+    static u32 OnIsRare(void *pokemon)
+    {
+        const u32 *ret = (const u32 *)__builtin_return_address(0);
+        const u32 rare = HookContext::GetCurrent().OriginalFunction<u32>(pokemon);
+        if (rare && ret[0] == 0xE3500000 && (ret[1] == 0x13A05001 || (ret[2] == 0x0A000002 && ret[3] == 0xE0840005)))
+            g_sparkle = true;
+        return rare;
+    }
+
+    static void HookRare(void)
+    {
+        const u32 *code = (const u32 *)IS_RARE;
+        const bool on = code[0] == 0xE92D4070 && code[2] == 0xE590000C
+                     && g_rareHook.InitializeForMitm(IS_RARE, (u32)OnIsRare).Enable() == HookResult::Success;
+        Log(on ? "shiny hook on" : "shiny hook missing, shinies show after the battle");
+    }
+
     static void ScanBattle(void)
     {
+        u8 chain = 0;
+        Process::Read8(ADDR_SOS_CHAIN, chain);
+        const bool inBattle = InBattle();
+        g_chain.Update(inBattle, chain);
+        const bool hidden = g_veil.on, sparkle = g_sparkle;
+        g_sparkle = false;
+        g_veil.Update(inBattle);
+        if (sparkle)
+            g_veil.on = false;
+        if (hidden && !g_veil.on)
+            Log(sparkle ? "shiny shown: animation" : "shiny shown: battle over");
+
         u8 buf[pk7::STORED_SIZE];
         static u32 last[WILD_SLOTS + 1]; // old Pokemon stay in memory
         for (u32 slot = 0; slot <= WILD_SLOTS; slot++) // the last slot is the SOS helper
@@ -383,11 +444,9 @@ namespace CTRPluginFramework
             }
             if (info.id != own)
                 continue;
-            // Only read the SOS chain while an encounter is really happening;
-            // outside of battles there is garbage at that address
-            u8 chain = 0;
-            Process::Read8(ADDR_SOS_CHAIN, chain);
-            g_chain = chain;
+            if (slot == 0) // a new battle, so the last one is over
+                g_veil.on = false;
+            g_chain.Encounter(slot == WILD_SLOTS, chain);
             OnEncounter(info);
         }
     }
@@ -396,7 +455,7 @@ namespace CTRPluginFramework
 
     static std::string OddsText(const Hunt &h)
     {
-        return Utils::Format("1/%d", (int)(1.0 / ShinyChance(h, g_chain) + 0.5));
+        return Utils::Format("1/%d", (int)(1.0 / ShinyChance(h, g_chain.length) + 0.5));
     }
 
     static std::string PercentText(const Hunt &h)
@@ -457,9 +516,10 @@ namespace CTRPluginFramework
             // draw only on changes; every action also changes the pressed button
             if (pressed != drawn)
             {
-                ui::Panel(OSD::GetBottomScreen(), h ? h->name : T("Keine Jagd", "No hunt"), h ? Shown(*h) : 0,
-                          h ? OddsText(*h) : "", h ? PercentText(*h) + T(" erwartet", " by now") : "",
-                          h ? PaceText(*h) : "", h ? TimeText(*h) : "", h ? ProgressText(*h) : "", g_paused, pressed);
+                const Hunt v = h ? g_veil.View(*h) : Hunt();
+                ui::Panel(OSD::GetBottomScreen(), h ? v.name : T("Keine Jagd", "No hunt"), Shown(v),
+                          h ? OddsText(v) : "", h ? PercentText(v) + T(" erwartet", " by now") : "",
+                          h ? PaceText(v) : "", h ? TimeText(v) : "", h ? ProgressText(v) : "", g_paused, pressed);
                 OSD::SwapBuffers();
                 drawn = pressed;
             }
@@ -477,7 +537,13 @@ namespace CTRPluginFramework
         Process::Play();
 
         if (action == ui::HUNTS)
+        {
+            // Stay paused from the list to the keyboard. Otherwise the game only runs for a
+            // moment in between, and the screens flicker between the two windows
+            Process::Pause(false);
             SwitchHunt(nullptr);
+            Process::Play();
+        }
         else if (action == ui::OPTIONS)
             PluginMenu::ForceOpen();
     }
@@ -532,7 +598,7 @@ namespace CTRPluginFramework
                 CheckCharm(); // same memory block as the trainer ID
         }
 
-        if (g_memOk && (frame % 6) == 0)
+        if (g_memOk && g_rightVersion && (frame % 6) == 0)
             ScanBattle();
     }
 
@@ -543,7 +609,7 @@ namespace CTRPluginFramework
     {
         std::string s = h.name + Utils::Format("  %lu", (unsigned long)Shown(h));
         if (h.type == TYPE_SOS)
-            s += Utils::Format(T("  K%u", "  C%u"), (unsigned)g_chain);
+            s += Utils::Format(T("  K%u", "  C%u"), (unsigned)g_chain.length);
         s += "  " + OddsText(h);
         if (!ProgressText(h).empty())
             s += "  " + ProgressText(h);
@@ -554,39 +620,41 @@ namespace CTRPluginFramework
 
     static std::string ShinyLine(const Hunt &h)
     {
-        return Utils::Format(T("Shiny %s bei %lu", "Shiny %s at %lu"), SpeciesName(h.shinySpecies), (unsigned long)h.shinyAt);
+        return Utils::Format(T("Shiny %s\nbei %lu", "Shiny %s\nat %lu"), SpeciesName(h.shinySpecies), (unsigned long)h.shinyAt);
     }
 
     static bool DrawOverlay(const Screen &screen)
     {
-        if (!screen.IsTop || !g_ingame || !g_counter->IsActivated() || g_overlayMode == 0)
+        // without the update the trainer ID is elsewhere, so do not wait for a save
+        if (!screen.IsTop || (g_rightVersion && !g_ingame) || !g_counter->IsActivated() || g_overlayMode == 0)
             return false;
 
-        Hunt *h = Active();
+        const Hunt *h = Active();
+        const Hunt view = h ? g_veil.View(*h) : Hunt();
+        if (h)
+            h = &view;
         std::vector<std::string> lines;
-        bool shinyFound = false;
 
-        if (!g_memOk)
+        if (!g_rightVersion)
+            lines.push_back(T("Irokira: Update 1.2 des Spiels fehlt", "Irokira: update 1.2 of the game is missing"));
+        else if (!g_memOk)
             lines.push_back(T("Irokira: Speicher nicht lesbar", "Irokira: memory not readable"));
         else if (g_saveLocked)
             lines.push_back(T("Irokira: hunts.txt nicht lesbar, Spiel neu starten", "Irokira: cannot read hunts.txt, restart the game"));
         else if (!h)
-            lines.push_back(T("Irokira: keine Jagd (Select)", "Irokira: no hunt (Select)"));
+            lines.push_back(T("Irokira: keine Jagd (L + Start)", "Irokira: no hunt (L + Start)"));
         else
         {
-            shinyFound = h->shinyAt != 0;
+            const Color &color = h->shinyAt ? ui::GOLD : Color::White;
+            const std::string chain = h->type == TYPE_SOS ? Utils::Format(T("Kette %u", "Chain %u"), (unsigned)g_chain.length) : "";
+            const std::string odds = g_paused ? T("Pause", "Paused") : OddsText(*h);
             if (g_overlayMode == 2)
-            {
-                std::string sub = OddsText(*h);
-                if (h->type == TYPE_SOS)
-                    sub = Utils::Format(T("Kette %u  ", "Chain %u  "), (unsigned)g_chain) + sub;
-                ui::Counter(screen, g_corner, Ascii(h->name), Shown(*h), g_paused ? T("Pause", "Paused") : sub, ProgressText(*h), 1.0 - h->miss,
-                            shinyFound ? ui::GOLD : Color::White);
-                return true;
-            }
-            lines.push_back(Ascii(StatusLine(*h)));
-            if (shinyFound)
-                lines.push_back(Ascii(ShinyLine(*h)));
+                ui::Counter(screen, g_corner, Ascii(h->name), Shown(*h), g_paused || chain.empty() ? odds : chain + "  " + odds,
+                            ProgressText(*h), 1.0 - h->miss, color);
+            else
+                ui::Strip(screen, g_corner, chain.empty() ? Ascii(h->name) : chain, Shown(*h), odds,
+                          h->shinyAt ? Ascii(ShinyLine(*h)) : ProgressText(*h), 1.0 - h->miss, h->shinyAt != 0);
+            return true;
         }
 
         // Linux font: 6 x 10 pixels per character
@@ -606,10 +674,10 @@ namespace CTRPluginFramework
         u32 y = (g_corner & 2) ? 240 - margin - hgt : margin;
 
         const Color bg(16, 16, 20);
-        const Color fg = shinyFound ? Color::Yellow : Color(170, 170, 180);
+        const Color fg = Color(170, 170, 180);
         screen.DrawRect(x, y, w, hgt, bg);
         for (size_t i = 0; i < lines.size(); i++)
-            screen.Draw(lines[i], x + pad, y + pad + i * lh, i == 0 ? fg : Color(130, 130, 140), bg);
+            screen.Draw(lines[i], x + pad, y + pad + i * lh, fg, bg);
         return true;
     }
 
@@ -896,8 +964,7 @@ namespace CTRPluginFramework
     static std::string ObsMessage(void)
     {
         const Hunt *h = Active();
-        const Hunt none;
-        const Hunt &v = h ? *h : none;
+        const Hunt v = h ? g_veil.View(*h) : Hunt();
         auto num = [](u32 n) { return std::to_string(n); };
         std::string line = h ? StatusLine(v) : T("keine Jagd", "no hunt");
         const std::string values[][2] = {
@@ -911,7 +978,7 @@ namespace CTRPluginFramework
             {T("erwartet", "probability"), h ? PercentText(v) : ""},
             {T("tempo", "pace"), Pace(v) ? num(Pace(v)) : ""},
             {T("zeit", "time"), Utils::Format("%lu:%02lu", (unsigned long)(v.seconds / 3600), (unsigned long)(v.seconds / 60 % 60))},
-            {T("kette", "chain"), num(v.type == TYPE_SOS ? g_chain : 0)},
+            {T("kette", "chain"), num(v.type == TYPE_SOS ? g_chain.length : 0)},
             {"status", g_paused ? T("Pause", "Paused") : ""},
             {T("letztes_shiny", "last_shiny"), v.shinyAt ? SpeciesName(v.shinySpecies) : ""},
         };
@@ -993,22 +1060,37 @@ namespace CTRPluginFramework
     // ---------------------------------------------------------------
     // Menu (Select)
     // ---------------------------------------------------------------
-    static void NewHunt(MenuEntry *entry)
+    static bool AskName(std::string &name)
     {
-        std::string name = g_lastSpecies ? SpeciesName(g_lastSpecies) : "";
         Keyboard kb(T("Name der Jagd (z. B. das Ziel-Pokémon):", "Name of the hunt (e.g. the target Pokémon):"));
         if (kb.Open(name, name) < 0 || name.empty())
-            return;
-
-        Hunt h;
-        h.target = FindSpecies(name);
+            return false;
         size_t len = std::min(name.size(), (size_t)40);
         while (len < name.size() && (name[len] & 0xC0) == 0x80) // do not cut a UTF-8 character in half
             len--;
-        h.name = name.substr(0, len);
-        for (char &c : h.name)
+        name.resize(len);
+        for (char &c : name)
             if (c == '\t')
                 c = ' ';
+        return true;
+    }
+
+    static void NewHunt(MenuEntry *entry)
+    {
+        Hunt h;
+        h.name = g_lastSpecies ? SpeciesName(g_lastSpecies) : "";
+        for (;;)
+        {
+            if (!AskName(h.name))
+                return;
+            h.target = FindSpecies(h.name);
+            if (h.target)
+                break;
+            Keyboard kb("\"" + h.name + T("\" ist kein Pokémon, das ich kenne.\nOhne Ziel zählt jedes Pokémon.", "\" is not a Pokémon I know.\nWithout a target, every Pokémon counts."));
+            kb.Populate(std::vector<std::string>{T("Namen ändern", "Change the name"), T("Trotzdem anlegen", "Create it anyway")});
+            if (kb.Open() == 1)
+                break;
+        }
         Keyboard typeKb(T("Was für eine Jagd?", "What kind of hunt?"));
         typeKb.Populate(TypeNames());
         int type = typeKb.Open();
@@ -1080,6 +1162,33 @@ namespace CTRPluginFramework
         }
     }
 
+    static void SetTarget(Hunt &h, u16 target)
+    {
+        if (target && target != h.target && h.count)
+            SetHits(h, MessageBox(Utils::Format(T("Waren die bisherigen %lu Begegnungen schon %s?", "Were the %lu encounters so far already %s?"), (unsigned long)h.count,
+                    SpeciesName(target)), DialogType::DialogYesNo)() ? h.count : 0);
+        else if (!target)
+            SetHits(h, h.count);
+        h.target = target;
+        Save();
+        OSD::Notify(target ? std::string(T("Ziel: ", "Target: ")) + SpeciesName(target) : T("Kein Ziel, alles zaehlt", "No target, everything counts"));
+    }
+
+    static void RenameHunt(MenuEntry *entry)
+    {
+        Hunt *h = Active();
+        if (!h)
+            return;
+        std::string name = h->name;
+        if (!AskName(name))
+            return;
+        h->name = name;
+        Save();
+        const u16 target = h->target ? 0 : FindSpecies(name);
+        if (target && MessageBox(Utils::Format(T("%s auch als Ziel setzen?", "Set %s as the target too?"), SpeciesName(target)), DialogType::DialogYesNo)())
+            SetTarget(*h, target);
+    }
+
     static void ChangeType(MenuEntry *entry)
     {
         Hunt *h = Active();
@@ -1091,7 +1200,6 @@ namespace CTRPluginFramework
         if (type < 0)
             return;
         h->type = type;
-        g_chain = 0;
         Save();
     }
 
@@ -1112,14 +1220,7 @@ namespace CTRPluginFramework
             MessageBox("\"" + name + T("\" kenne ich nicht. Bitte den deutschen oder englischen Namen eingeben.", "\" is unknown. Please enter the English or German name."))();
             return;
         }
-        if (target && target != h->target && h->count)
-            SetHits(*h, MessageBox(Utils::Format(T("Waren die bisherigen %lu Begegnungen schon %s?", "Were the %lu encounters so far already %s?"), (unsigned long)h->count,
-                    SpeciesName(target)), DialogType::DialogYesNo)() ? h->count : 0);
-        else if (!target)
-            SetHits(*h, h->count);
-        h->target = target;
-        Save();
-        OSD::Notify(target ? std::string(T("Ziel: ", "Target: ")) + SpeciesName(target) : T("Kein Ziel, alles zaehlt", "No target, everything counts"));
+        SetTarget(*h, target);
     }
 
     static void SetCount(MenuEntry *entry)
@@ -1145,6 +1246,7 @@ namespace CTRPluginFramework
         {
             h->shinyAt = 0;
             h->shinySpecies = 0;
+            g_veil.on = false;
             SetPaused(false);
             Save();
         }
@@ -1209,7 +1311,7 @@ namespace CTRPluginFramework
             "Zählt Begegnungen automatisch (wild, SOS, Soft-Reset).\n"
             "Eier (Masuda) und Geschenk-Pokémon: von Hand mit L + Rechts.\n\n"
             "L + Start  : Tasten-Panel\n"
-            "L + Runter : Anzeige Zeile / große Zahl / aus\n"
+            "L + Runter : flache Leiste / große Zahl / aus\n"
             "L + Hoch   : Zählen pausieren/fortsetzen\n"
             "L + Rechts : +1 von Hand\n"
             "L + Links  : -1 von Hand\n\n"
@@ -1218,7 +1320,7 @@ namespace CTRPluginFramework
             "Counts encounters automatically (wild, SOS, soft reset).\n"
             "Eggs (Masuda) and gift Pokémon: by hand with L + Right.\n\n"
             "L + Start : button panel\n"
-            "L + Down  : counter as line / big number / off\n"
+            "L + Down  : flat bar / big number / off\n"
             "L + Up    : pause/resume counting\n"
             "L + Right : +1 by hand\n"
             "L + Left  : -1 by hand\n\n"
@@ -1277,7 +1379,7 @@ namespace CTRPluginFramework
         ui::g_english = System::GetSystemLanguage() != LanguageId::German;
         Load();
         Log(Utils::Format("loaded: %d hunts", (int)g_hunts.size()));
-        PluginMenu *menu = new PluginMenu("Irokira", 1, 3, 0,
+        PluginMenu *menu = new PluginMenu("Irokira", 1, 4, 0,
             T("Zählt Begegnungen für Shiny-Jagden in Ultrasonne/Ultramond.", "Counts encounters for shiny hunts in Ultra Sun/Ultra Moon."));
         menu->SynchronizeWithFrame(true);
         menu->ShowWelcomeMessage(false);
@@ -1285,11 +1387,14 @@ namespace CTRPluginFramework
         g_memOk = Process::CheckAddress(ADDR_WILD, MEMPERM_READ)
                && Process::CheckAddress(ADDR_SOS_HELPER + pk7::STORED_SIZE - 1, MEMPERM_READ);
 
+        g_rightVersion = HasUpdate();
+        Log(g_rightVersion ? "update 1.2 found" : "update 1.2 missing");
         Log(g_memOk ? "memory readable" : "memory not readable (yet)");
         FixFlicker();
         HookUds();
         HookAppJump();
         HookPad();
+        HookRare();
         Process::SetProcessEventCallback(OnEvent);
         g_counter = new MenuEntry(T("Zähler aktiv", "Counter active"), CounterLoop,
             T("Erkennt wilde Begegnungen und zeigt den Stand auf dem oberen Bildschirm.", "Detects wild encounters and shows the counter."));
@@ -1298,6 +1403,7 @@ namespace CTRPluginFramework
         *menu += new MenuEntry(T("Jagd wechseln", "Switch hunt"), nullptr, SwitchHunt);
         *menu += new MenuEntry(T("Gefundene Shinys", "Shinies found"), nullptr, ShowFinds);
         *menu += new MenuEntry(T("Ziel-Pokémon wählen", "Choose target Pokémon"), nullptr, ChooseTarget);
+        *menu += new MenuEntry(T("Jagd umbenennen", "Rename hunt"), nullptr, RenameHunt);
         *menu += new MenuEntry(T("Art der Jagd ändern", "Change kind of hunt"), nullptr, ChangeType);
         *menu += new MenuEntry(T("Zählerstand setzen", "Set count"), nullptr, SetCount);
         *menu += new MenuEntry(T("Shiny-Fund zurücksetzen", "Clear shiny found"), nullptr, ResetShiny);

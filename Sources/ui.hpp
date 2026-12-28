@@ -1,6 +1,8 @@
 // Draws the counter and the button panel. Only needs Screen, Color and OSD, so
 // that test_ui.cpp can create the images on the PC.
 #pragma once
+#include <string>
+#include <vector>
 
 namespace ui
 {
@@ -33,22 +35,76 @@ namespace ui
         }
     }
 
+    // In an SOS battle the first opponent's name starts at pixel 136, so 20 characters
+    // fit next to it at the top left. Breaks only at the double spaces
+    // between the values, or at \n, which becomes a single space if there is no break
+    static std::vector<std::string> Wrap(const std::string &s)
+    {
+        std::vector<std::string> rows;
+        for (size_t start = 0; start < s.size();)
+        {
+            const size_t end = std::min(std::min(s.find("  ", start), s.find('\n', start)), s.size());
+            const std::string gap = start && s[start - 1] == '\n' ? " " : "  ";
+            const std::string part = s.substr(start, end - start);
+            if (!rows.empty() && rows.back().size() + gap.size() + part.size() <= 20)
+                rows.back() += gap + part;
+            else
+                rows.push_back(part);
+            start = end + (s[end] == '\n' ? 1 : 2);
+        }
+        return rows;
+    }
+
+    // Flat bar at the edge, about as high as the game's health bars. Extra rows only if needed.
+    // The console's screen is small: digits as large as fit next to the first opponent
+    static void Strip(const Screen &scr, int corner, const std::string &title, u32 count, const std::string &sub,
+                      const std::string &extra, double expected, bool shiny)
+    {
+        const std::string n = std::to_string(count);
+        const std::vector<std::string> rows = Wrap(extra);
+        const u32 text = std::max(title.size(), sub.size()) * 6;
+        const u32 scale = 9 + BigWidth(n, 3) + 6 + text <= 134 ? 3 : 2;
+        const u32 tx = 9 + BigWidth(n, scale) + 6;
+        u32 w = std::max((u32)128, tx + (u32)sub.size() * 6 + 2), h = 27 + rows.size() * 11;
+        if (tx + text + 2 <= 136)
+            w = std::max(w, tx + text + 2);
+        for (const std::string &r : rows)
+            w = std::max(w, 9 + (u32)r.size() * 6 + 3);
+        const bool right = corner & 1;
+        const u32 x = right ? 400 - w : 0, y = (corner & 2) ? 240 - 4 - h : 4;
+        scr.DrawRect(x, y, w, h, BG);
+        scr.DrawRect(right ? 397 : 0, y, 3, h, shiny ? GOLD : RED);
+        const u32 left = right ? x : x + 3; // without the colored edge
+        Big(scr, n, left + 6, y + 2 + (21 - 7 * scale) / 2, scale, shiny ? GOLD : Color::White);
+        scr.Draw(title.substr(0, (w - tx - 2) / 6), left - 3 + tx, y + 2, TEXT, BG);
+        scr.Draw(sub, left - 3 + tx, y + 13, TEXT, BG);
+        for (size_t i = 0; i < rows.size(); i++)
+            scr.Draw(rows[i], left + 6, y + 25 + i * 11, TEXT, BG);
+        scr.DrawRect(left, y + h - 2, w - 3, 2, LINE);
+        const u32 bar = (u32)((w - 3) * expected);
+        if (bar)
+            scr.DrawRect(left, y + h - 2, bar, 2, TEXT);
+    }
+
     // At the top of the game. Small font, because the system font may flicker every frame
     static void Counter(const Screen &scr, int corner, const std::string &name, u32 count,
                         const std::string &sub, const std::string &sub2, double expected, const Color &color)
     {
         std::string n = std::to_string(count);
-        u32 text = std::max(std::max(name.size(), sub.size()), sub2.size()) * 6;
-        u32 w = std::max(std::max(text, BigWidth(n, 4)) + 14, (u32)118), h = sub2.empty() ? 70 : 82;
+        const std::vector<std::string> rows = Wrap(sub2);
+        u32 text = std::max(name.size(), sub.size()) * 6;
+        for (const std::string &r : rows)
+            text = std::max(text, (u32)r.size() * 6);
+        u32 w = std::max(std::max(text, BigWidth(n, 4)) + 14, (u32)118), h = 70 + rows.size() * 12;
         u32 x = (corner & 1) ? 400 - 6 - w : 6;
         u32 y = (corner & 2) ? 240 - 6 - h : 6;
         scr.DrawRect(x, y, w, h, BG);
         scr.DrawRect(x, y, w, h, LINE, false);
         scr.Draw(name, x + 7, y + 6, TEXT, BG);
         Big(scr, n, x + 7, y + 19, 4, color);
-        scr.Draw(sub, x + 7, y + 50, DIM, BG);
-        if (!sub2.empty())
-            scr.Draw(sub2, x + 7, y + 62, DIM, BG);
+        scr.Draw(sub, x + 7, y + 50, TEXT, BG);
+        for (size_t i = 0; i < rows.size(); i++)
+            scr.Draw(rows[i], x + 7, y + 62 + i * 12, TEXT, BG);
         y += h - 70;
         scr.DrawRect(x + 7, y + 63, w - 14, 3, LINE);
         u32 bar = (u32)((w - 14) * expected);

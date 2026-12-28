@@ -22,7 +22,7 @@ The name combines the Japanese words *iro* (color) and *kira* (sparkle), just li
 
 3DS plugin (`.3gx`) for Pokémon Ultra Sun and Ultra Moon (update 1.2). It counts wild encounters and SOS calls automatically, eggs by hand. Not a cheat: it only watches and never changes your Pokémon or your save.
 
-**Status:** Version 1.3 is tested with Ultra Sun on a real 3DS (Nexus3DS) and in the Azahar emulator. Ultra Moon and long SOS chains are untested.
+**Status:** Version 1.4 is tested with Ultra Sun on a real 3DS (Nexus3DS) and in the Azahar emulator. Long SOS chains and the shiny animation were only tested in the emulator. Ultra Moon is untested.
 
 ## Contents
 
@@ -51,7 +51,7 @@ The name combines the Japanese words *iro* (color) and *kira* (sparkle), just li
 You always need this, on the 3DS as well as in the emulator:
 
 1. **Pokémon Ultra Sun or Ultra Moon with update 1.2.** The counter does not work with other versions. Ultra Moon is still untested.
-2. **The plugin:** Download `Irokira.3gx` from [Releases](../../releases).
+2. **The plugin:** Download [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx).
 3. **Note the folder for your game.** This is where the plugin goes in the next step:
 
    | Game | Folder |
@@ -66,6 +66,8 @@ Continue with [step 2 for the 3DS](#2-set-up-on-the-3ds) or [step 3 for the emul
 ## 2. Set up on the 3DS
 
 **You also need** a 3DS or 2DS with **Luma3DS version 13 or newer**, or Nexus3DS, and a card reader for the SD card. [3ds.hacks.guide](https://3ds.hacks.guide) explains how to set up Luma3DS.
+
+**Older models:** On consoles without "New" in the name (3DS, 3DS XL, 2DS), Luma3DS handles the memory for plugins differently. Irokira has not been tested there. If the game does not start, turn the plugin loader off again.
 
 ### Copy the plugin
 
@@ -105,7 +107,7 @@ Skip this if Ultra Sun or Ultra Moon with update 1.2 already runs in Azahar.
 
 A plugin is a small extra program that runs together with the game. Azahar looks for it on its "SD card", which is just a folder on your PC.
 
-1. Download `Irokira.3gx` from [Releases](../../releases).
+1. Download [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx).
 2. Close the game. In Azahar, choose **File → Open Azahar Folder → SDMC Folder**. A folder opens, this is the emulator's SD card.
 3. In it, create these folders one inside the other, if they don't exist yet:
 
@@ -124,7 +126,7 @@ Azahar only loads plugins if you allow it once:
 2. Tick **Enable 3GX plugin loader** and confirm with **OK**.
 3. Start the game and load your save.
 
-While the game starts, "Irokira loaded" appears briefly at the bottom right of the upper screen, and "Irokira: no hunt (Select)" at the top right. That means the plugin works.
+While the game starts, "Irokira loaded" appears briefly at the bottom right of the upper screen, and "Irokira: no hunt (L + Start)" at the top left. That means the plugin works.
 
 ### Which keys to press
 
@@ -133,7 +135,7 @@ This guide uses the names of the 3DS buttons. With Azahar's default keyboard set
 | 3DS | Keyboard | What it does in the plugin |
 |---|---|---|
 | L + Start | Q + M | open the button panel |
-| L + Down | Q + G | switch the counter: line, big number, off |
+| L + Down | Q + G | switch the counter: flat bar, big number, off |
 | L + Up | Q + T | pause / resume |
 | L + Right | Q + H | +1 |
 | L + Left | Q + F | −1 |
@@ -156,7 +158,7 @@ Continue with [step 4: Your first hunt](#4-your-first-hunt).
 
 From here on, everything is the same on the 3DS and in the emulator. In the emulator, [this table](#which-keys-to-press) shows the matching keys.
 
-**Before you start:** When the game starts, the top right corner says "no hunt (Select)". That means the plugin works. In the plugin menu you move with the **D-Pad**, confirm with **A** and go back with **B**. Load your save first.
+**Before you start:** When the game starts, the top left corner says "no hunt (L + Start)". That means the plugin works. In the plugin menu you move with the **D-Pad**, confirm with **A** and go back with **B**. Load your save first.
 
 ![1: button panel, 2: list of hunts, 3: entering the name, 4: kind of hunt](docs/hunt-en.png)
 
@@ -174,9 +176,9 @@ The numbers in the picture match the steps:
    | Soft reset | static encounters, legendaries | only the target |
    | Eggs (Masuda) | breeding | by hand only, with **L + Right** |
 
-At the bottom right you briefly see "New hunt: Inkay (target recognized)". If it says "no target" instead, the name was misspelled. Correct it with **Select** under "Choose target Pokémon".
+At the bottom right you briefly see "New hunt: Inkay (target recognized)". If the plugin does not know the name, it asks first. Choose "Change the name" to correct a typo. Later you can do that with **Select** under "Rename hunt", which also offers to set the target. The target alone is under "Choose target Pokémon".
 
-Done. From now on the plugin counts for you and saves after every encounter. Trainer battles don't count. It detects the Shiny Charm in your bag by itself.
+Done. From now on the plugin counts for you and saves after every encounter. Trainer battles don't count. It detects the Shiny Charm in your bag by itself. In an SOS chain, the odds shown are those for the next helper.
 
 **Already counted before?** Press **Select** and enter your number under "Set count".
 
@@ -187,15 +189,29 @@ Done. From now on the plugin counts for you and saves after every encounter. Tra
 | Buttons | Function |
 |---|---|
 | **L + Start** | Button panel with pace and hunting time |
-| **L + Down** | Switch the counter: line, big number, off |
+| **L + Down** | Switch the counter: flat bar, big number, off |
 | **L + Up** | Pause / resume |
 | **L + Right** | +1 by hand |
 | **L + Left** | −1, takes back the last encounter |
 | **Select** | Menu with all options |
 
-The three displays you switch between with **L + Down**: big number, line, off.
+The three displays you switch between with **L + Down**: big number, flat bar, off.
 
-![Big number, line and no display in a battle](docs/counter-en.png)
+![Big number, flat bar and no display in a battle](docs/counter-en.png)
+
+How to read the counter:
+
+| Part | Meaning |
+|---|---|
+| `38` | encounters with your target, gold once a shiny was found, just like the red edge of the flat bar |
+| `Chain 11` | SOS chain, 11 helpers so far (in SOS hunts, the flat bar shows it instead of the name) |
+| `1/586` | shiny odds of the next encounter |
+| `All 131` | all wild Pokémon together |
+| `Phase 2: 19` | second phase, 19 encounters since the last shiny |
+| `Paused` | counting is paused |
+| line at the bottom | how likely a shiny would have been by now, full means almost certain |
+
+If the counter is in the way, move it to another corner with **Select** under "Choose counter corner".
 
 The menu, and a shiny in the archive ("Shinies found"):
 
@@ -210,9 +226,10 @@ The game does not see the L shortcuts. **L + R + Start** is still the normal sof
 - **Phases:** Every shiny starts a new phase and the hunt goes on.
 - **Archive:** Every shiny is listed with date, count and hunting time in the menu under "Shinies found" and in `finds.txt`.
 - **Shiny Charm:** Detected in your bag.
+- **Where the odds shown are wrong:** Ordinary Pokémon in Ultra Wormholes have [their own odds of up to 36%](https://www.smogon.com/ingame/guides/ultra_space_guide), the plugin still shows the normal ones. For legendaries and Ultra Beasts there, the display is right. For gift Pokémon the Shiny Charm most likely does not help, so it stays at 1/4096.
 - **Pace:** Encounters per hour and hunting time, shown in the panel. Gaps of more than 10 minutes count as a break.
 
-**When you find a shiny**, it is added to the archive and a new phase begins. You can see the list in the menu under "Shinies found". If it is your target, the number turns yellow. There is no alarm, so look closely before you run or reset.
+**When you find a shiny**, it is added to the archive and a new phase begins. You can see the list in the menu under "Shinies found". If it is your target, the number turns gold. **No spoilers:** The display and OBS only change when the sparkle animation starts, or after the battle at the latest. There is no alarm, so look closely before you run or reset.
 
 All data is on the SD card in `luma/plugins/Irokira/`, in the emulator inside the folder `sdmc`. Copy it somewhere else now and then to have a backup. Only delete it if you want to get rid of your counts.
 
@@ -231,7 +248,7 @@ You do nothing in OBS for parts A and B, and nothing in the game for part C. The
 ### Part A: on the PC (once)
 
 1. Install [Python](https://www.python.org/downloads/) 3.10 or newer.
-2. Create a new folder where you can easily find it, for example `Documents\Irokira`. Download `receiver.py` from [Releases](../../releases) and put it in there. **The text files for OBS will appear in this folder later.**
+2. Create a new folder where you can easily find it, for example `Documents\Irokira`. Download [`receiver.py`](../../releases/latest/download/receiver.py) and put it in there. **The text files for OBS will appear in this folder later.**
 3. Double-click it to start. On Linux and macOS: `python3 receiver.py`.
 4. If the Windows firewall asks, allow access for **private networks**.
 5. The window shows "Address for the plugin", for example `192.168.178.20`. You will need it in a moment. Keep the window open.
@@ -313,6 +330,7 @@ Once everything is set up, only this is left:
 | Problem | Solution |
 |---|---|
 | Nothing happens when the game starts | Is the plugin loader on? Is the file in the right folder? Is it the only `.3gx` there? |
+| "update 1.2 of the game is missing" | Install update 1.2 of the game, the counter does not work without it |
 | The number is not visible | Load your save first, then press **L + Down** |
 | Nothing is counted | Does it say "Paused"? Press **L + Up**. For soft resets only the target counts, check it under "Choose target Pokémon". Is update 1.2 installed? |
 | One Pokémon too many or too few | **L + Left** or **L + Right** |
@@ -339,6 +357,8 @@ Once everything is set up, only this is left:
 | The old version still runs after an update | Don't load a savestate, start normally from your save |
 
 If that doesn't help, look at `luma/plugins/Irokira/log.txt`. It shows how far the plugin got at the last start.
+
+**Still stuck, or found a bug?** Open an [issue](../../issues) and attach `log.txt`. Please also write which console or emulator, which game and which version of Irokira you use. English and German are both fine.
 
 ## 8. Build
 
@@ -373,6 +393,7 @@ Copyright (C) 2026 X-Baxinator-X. This project is licensed under the [GNU Genera
 | [PokeReader](https://github.com/zaksabeast/PokeReader) | memory addresses | GPL-3.0 |
 | [PKHeX](https://github.com/kwsch/PKHeX) | lists of Pokémon names | GPL-3.0 |
 | [3DSShinyHunter](https://github.com/SirSnorealot/3DSShinyHunter) | address of the SOS helper | GPL-2.0 |
+| [AlolanCTRPluginFramework](https://github.com/biometrix76/AlolanCTRPluginFramework) | address of the battle state | GPL-3.0 |
 | [CTRPluginFramework](https://gitlab.com/thepixellizeross/ctrpluginframework) | plugin framework, part of the `.3gx` | own license, see its `LICENSE.txt` |
 | [libctru](https://github.com/devkitPro/libctru) | 3DS library, part of the `.3gx` | zlib |
 
@@ -392,7 +413,7 @@ Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), g
 
 3DS-Plugin (`.3gx`) für Pokémon Ultrasonne und Ultramond (Update 1.2). Es zählt wilde Begegnungen und SOS-Rufe automatisch, Eier von Hand. Kein Cheat: Es liest nur mit und ändert weder deine Pokémon noch deinen Spielstand.
 
-**Stand:** Version 1.3 ist mit Ultrasonne auf einem echten 3DS (Nexus3DS) und im Emulator Azahar getestet. Ultramond und lange SOS-Ketten sind ungetestet.
+**Stand:** Version 1.4 ist mit Ultrasonne auf einem echten 3DS (Nexus3DS) und im Emulator Azahar getestet. Lange SOS-Ketten und die Shiny-Animation wurden nur im Emulator getestet. Ultramond ist ungetestet.
 
 ## Inhalt
 
@@ -421,7 +442,7 @@ Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), g
 Das brauchst du immer, egal ob 3DS oder Emulator:
 
 1. **Pokémon Ultrasonne oder Ultramond mit Update 1.2.** Mit einer anderen Version funktioniert der Zähler nicht. Ultramond ist noch ungetestet.
-2. **Das Plugin:** Lade `Irokira.3gx` unter [Releases](../../releases) herunter.
+2. **Das Plugin:** Lade [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) herunter.
 3. **Merk dir den Ordner für dein Spiel.** Dorthin kommt das Plugin gleich:
 
    | Spiel | Ordner |
@@ -436,6 +457,8 @@ Weiter geht es mit [Schritt 2 für den 3DS](#2-auf-dem-3ds-einrichten) oder [Sch
 ## 2. Auf dem 3DS einrichten
 
 **Du brauchst zusätzlich** einen 3DS oder 2DS mit **Luma3DS ab Version 13** oder Nexus3DS und einen Kartenleser für die SD-Karte. Wie man Luma3DS einrichtet, steht auf [3ds.hacks.guide](https://3ds.hacks.guide).
+
+**Ältere Modelle:** Auf Geräten ohne „New“ im Namen (3DS, 3DS XL, 2DS) geht Luma3DS mit dem Speicher für Plugins anders um. Dort ist Irokira nicht getestet. Startet das Spiel nicht, schalte den Plugin Loader wieder aus.
 
 ### Plugin kopieren
 
@@ -475,7 +498,7 @@ Läuft Ultrasonne oder Ultramond mit Update 1.2 schon in Azahar, überspringst d
 
 Ein Plugin ist ein kleines Zusatzprogramm, das zusammen mit dem Spiel läuft. Azahar sucht es auf seiner „SD-Karte“. Das ist einfach ein Ordner auf deinem PC.
 
-1. Lade `Irokira.3gx` unter [Releases](../../releases) herunter.
+1. Lade [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) herunter.
 2. Beende das Spiel. Wähle in Azahar **Datei → Öffne den Azahar-Ordner → SDMC Ordner**. Ein Ordner geht auf, das ist die SD-Karte des Emulators.
 3. Lege darin diese Ordner ineinander an, falls es sie noch nicht gibt:
 
@@ -494,7 +517,7 @@ Azahar lädt Plugins nur, wenn du es einmal erlaubst:
 2. Hake **3GX-Plugin-Loader aktivieren** an und bestätige mit **OK**.
 3. Starte das Spiel und lade deinen Spielstand.
 
-Beim Start erscheint auf dem oberen Bildschirm unten rechts kurz „Irokira geladen“ und oben rechts „Irokira: keine Jagd (Select)“. Dann läuft das Plugin.
+Beim Start erscheint auf dem oberen Bildschirm unten rechts kurz „Irokira geladen“ und oben links „Irokira: keine Jagd (L + Start)“. Dann läuft das Plugin.
 
 **Steht dort alles auf Englisch** („Irokira: no hunt“)? Das ist normal, solange Azahar auf Englisch eingestellt ist. So wird es deutsch:
 
@@ -509,7 +532,7 @@ Diese Anleitung nennt die Tasten so, wie sie auf dem 3DS heißen. Mit der Standa
 | 3DS | Tastatur | Was es im Plugin macht |
 |---|---|---|
 | L + Start | Q + M | Tasten-Panel öffnen |
-| L + Runter | Q + G | Anzeige wechseln: Zeile, große Zahl, aus |
+| L + Runter | Q + G | Anzeige wechseln: flache Leiste, große Zahl, aus |
 | L + Hoch | Q + T | Pause / weiter |
 | L + Rechts | Q + H | +1 |
 | L + Links | Q + F | −1 |
@@ -532,7 +555,7 @@ Weiter mit [Schritt 4: Deine erste Jagd](#4-deine-erste-jagd).
 
 Ab hier ist auf dem 3DS und im Emulator alles gleich. Welche Tasten das im Emulator sind, zeigt [diese Tabelle](#welche-tasten-du-drückst).
 
-**Vorab:** Steht beim Start des Spiels oben rechts „keine Jagd (Select)“, läuft das Plugin. Im Plugin-Menü bewegst du dich mit dem **Steuerkreuz**, bestätigst mit **A** und gehst mit **B** zurück. Lade zuerst deinen Spielstand.
+**Vorab:** Steht beim Start des Spiels oben links „keine Jagd (L + Start)“, läuft das Plugin. Im Plugin-Menü bewegst du dich mit dem **Steuerkreuz**, bestätigst mit **A** und gehst mit **B** zurück. Lade zuerst deinen Spielstand.
 
 ![1: Tasten-Panel, 2: Liste der Jagden, 3: Name eingeben, 4: Art der Jagd](docs/hunt-de.png)
 
@@ -550,9 +573,9 @@ Die Nummern im Bild passen zu den Schritten:
    | Soft-Reset | feste Begegnungen, Legendäre | nur das Ziel |
    | Eier (Masuda) | Zucht | nur von Hand mit **L + Rechts** |
 
-Unten rechts steht kurz „Neue Jagd: Iscalar (Ziel erkannt)“. Steht dort „kein Ziel“, war der Name falsch geschrieben. Das korrigierst du mit **Select** unter „Ziel-Pokémon wählen“.
+Unten rechts steht kurz „Neue Jagd: Iscalar (Ziel erkannt)“. Kennt das Plugin den Namen nicht, fragt es vorher nach. Mit „Namen ändern“ verbesserst du einen Tippfehler. Später geht das mit **Select** unter „Jagd umbenennen“, dort kannst du auch gleich das Ziel setzen. Nur das Ziel änderst du unter „Ziel-Pokémon wählen“.
 
-Fertig. Ab jetzt zählt das Plugin mit und speichert nach jeder Begegnung. Trainerkämpfe zählen nicht. Den Schillerpin erkennt es selbst in deinem Beutel.
+Fertig. Ab jetzt zählt das Plugin mit und speichert nach jeder Begegnung. Trainerkämpfe zählen nicht. Den Schillerpin erkennt es selbst in deinem Beutel. In einer SOS-Kette gilt die angezeigte Chance für den nächsten Helfer.
 
 **Du hast schon vorher gezählt?** Drücke **Select** und trage deinen Stand unter „Zählerstand setzen“ ein.
 
@@ -563,15 +586,29 @@ Fertig. Ab jetzt zählt das Plugin mit und speichert nach jeder Begegnung. Train
 | Tasten | Funktion |
 |---|---|
 | **L + Start** | Tasten-Panel mit Tempo und Jagdzeit |
-| **L + Runter** | Anzeige wechseln: Zeile, große Zahl, aus |
+| **L + Runter** | Anzeige wechseln: flache Leiste, große Zahl, aus |
 | **L + Hoch** | Pause / weiter |
 | **L + Rechts** | +1 von Hand |
 | **L + Links** | −1, nimmt die letzte Begegnung zurück |
 | **Select** | Menü mit allen Optionen |
 
-Zwischen diesen drei Anzeigen wechselst du mit **L + Runter**: große Zahl, Zeile, aus.
+Zwischen diesen drei Anzeigen wechselst du mit **L + Runter**: große Zahl, flache Leiste, aus.
 
-![Große Zahl, Zeile und keine Anzeige im Kampf](docs/counter-de.png)
+![Große Zahl, flache Leiste und keine Anzeige im Kampf](docs/counter-de.png)
+
+So liest du die Anzeige:
+
+| Teil | Bedeutung |
+|---|---|
+| `38` | Begegnungen mit deinem Ziel, nach einem Shiny golden, genau wie der rote Rand der flachen Leiste |
+| `Kette 11` | SOS-Kette, bisher 11 Helfer (bei SOS-Jagden steht sie in der flachen Leiste statt des Namens) |
+| `1/586` | Shiny-Chance der nächsten Begegnung |
+| `Alle 131` | alle wilden Pokémon zusammen |
+| `Phase 2: 19` | zweite Phase, 19 Begegnungen seit dem letzten Shiny |
+| `Pause` | Zählen ist pausiert |
+| Strich unten | wie wahrscheinlich ein Shiny bis jetzt gewesen wäre, voll heißt fast sicher |
+
+Ist die Anzeige im Weg, verschiebst du sie mit **Select** unter „Anzeige-Ecke wählen“ in eine andere Ecke.
 
 Das Menü und ein Shiny im Archiv („Gefundene Shinys“):
 
@@ -586,9 +623,10 @@ Das Spiel selbst bekommt die L-Kürzel nicht mit. **L + R + Start** ist weiter d
 - **Phasen:** Jedes Shiny beginnt eine neue Phase, die Jagd läuft weiter.
 - **Archiv:** Jedes Shiny steht mit Datum, Anzahl und Jagdzeit im Menü unter „Gefundene Shinys“ und in `finds.txt`.
 - **Schillerpin:** Wird im Beutel erkannt.
+- **Wo die angezeigte Chance nicht stimmt:** Gewöhnliche Pokémon in Ultrapforten haben [eigene Chancen bis 36 %](https://www.smogon.com/ingame/guides/ultra_space_guide), das Plugin zeigt trotzdem die normale. Bei Legendären und Ultrabestien dort stimmt die Anzeige. Bei Geschenk-Pokémon hilft der Schillerpin sehr wahrscheinlich nicht, es bleibt also bei 1/4096.
 - **Tempo:** Begegnungen pro Stunde und Jagdzeit. Lücken über 10 Minuten gelten als Pause.
 
-**Findest du ein Shiny**, wird es im Archiv eingetragen, und eine neue Phase beginnt. Die Liste steht im Menü unter „Gefundene Shinys“. Ist es dein Ziel, wird die Zahl gelb. Einen Alarm gibt es nicht, also schau hin, bevor du flüchtest oder neu startest.
+**Findest du ein Shiny**, wird es im Archiv eingetragen, und eine neue Phase beginnt. Die Liste steht im Menü unter „Gefundene Shinys“. Ist es dein Ziel, wird die Zahl golden. **Ohne Spoiler:** Anzeige und OBS ändern sich erst, wenn die Funkel-Animation beginnt, spätestens nach dem Kampf. Einen Alarm gibt es nicht, also schau hin, bevor du flüchtest oder neu startest.
 
 Alle Daten liegen auf der SD-Karte in `luma/plugins/Irokira/`, im Emulator im Ordner `sdmc`. Kopiere den Ordner ab und zu woandershin, dann hast du eine Sicherung. Lösche ihn nur, wenn du deine Zählerstände loswerden willst.
 
@@ -607,7 +645,7 @@ Für Teil A und B musst du nichts in OBS machen, für Teil C nichts im Spiel. Da
 ### Teil A: am PC (einmalig)
 
 1. Installiere [Python](https://www.python.org/downloads/), Version 3.10 oder neuer.
-2. Lege einen neuen Ordner an, den du leicht wiederfindest, zum Beispiel `Dokumente\Irokira`. Lade `receiver.py` unter [Releases](../../releases) herunter und lege die Datei dort hinein. **In diesem Ordner erscheinen später die Textdateien für OBS.**
+2. Lege einen neuen Ordner an, den du leicht wiederfindest, zum Beispiel `Dokumente\Irokira`. Lade [`receiver.py`](../../releases/latest/download/receiver.py) herunter und lege die Datei dort hinein. **In diesem Ordner erscheinen später die Textdateien für OBS.**
 3. Starte sie per Doppelklick. Unter Linux und macOS: `python3 receiver.py`.
 4. Fragt die Windows-Firewall nach, erlaube den Zugriff für **private Netzwerke**.
 5. Das Fenster zeigt „Adresse für das Plugin“, zum Beispiel `192.168.178.20`. Die brauchst du gleich. Lass das Fenster offen.
@@ -689,6 +727,7 @@ Ist alles eingerichtet, bleibt nur noch das:
 | Problem | Lösung |
 |---|---|
 | Beim Spielstart passiert nichts | Plugin-Loader an? Datei im richtigen Ordner? Nur eine `.3gx` darin? |
+| „Update 1.2 des Spiels fehlt“ | Installiere das Update 1.2 des Spiels, ohne das zählt das Plugin nicht |
 | Die Zahl ist nicht zu sehen | Erst den Spielstand laden, dann **L + Runter** drücken |
 | Es wird nichts gezählt | Steht „Pause“ da? **L + Hoch** drücken. Beim Soft-Reset zählt nur das Ziel, prüfe es unter „Ziel-Pokémon wählen“. Update 1.2 installiert? |
 | Ein Pokémon zu viel oder zu wenig | **L + Links** oder **L + Rechts** |
@@ -716,6 +755,8 @@ Ist alles eingerichtet, bleibt nur noch das:
 | Das Plugin ist englisch | Der Emulator steht auf Englisch. Mit **Select** unter „Sprache / Language“ umstellen |
 
 Hilft das nicht, schau in `luma/plugins/Irokira/log.txt`. Dort steht auf Englisch, wie weit das Plugin beim letzten Start gekommen ist.
+
+**Klappt es immer noch nicht, oder hast du einen Fehler gefunden?** Schreib ein [Issue](../../issues) und hänge `log.txt` an. Nenne dabei bitte dein Gerät oder den Emulator, das Spiel und die Version von Irokira. Deutsch und Englisch sind beide in Ordnung.
 
 ## 8. Bauen
 
@@ -750,6 +791,7 @@ Copyright (C) 2026 X-Baxinator-X. Dieses Projekt steht unter der [GNU General Pu
 | [PokeReader](https://github.com/zaksabeast/PokeReader) | Speicheradressen | GPL-3.0 |
 | [PKHeX](https://github.com/kwsch/PKHeX) | Listen der Pokémon-Namen | GPL-3.0 |
 | [3DSShinyHunter](https://github.com/SirSnorealot/3DSShinyHunter) | Adresse des SOS-Helfers | GPL-2.0 |
+| [AlolanCTRPluginFramework](https://github.com/biometrix76/AlolanCTRPluginFramework) | Adresse des Kampf-Zustands | GPL-3.0 |
 | [CTRPluginFramework](https://gitlab.com/thepixellizeross/ctrpluginframework) | Plugin-Gerüst, Teil der `.3gx` | eigene Lizenz, siehe dort `LICENSE.txt` |
 | [libctru](https://github.com/devkitPro/libctru) | 3DS-Bibliothek, Teil der `.3gx` | zlib |
 
