@@ -256,8 +256,10 @@ You are done in the game now.
 On the PC, in the folder where you put `receiver.py`. As soon as the first numbers arrive, a new folder `values` appears there with all the text files:
 
 ```
-Documents\Irokira├── receiver.py
-└── values    ├── encounters-total.txt
+Documents\Irokira
+├── receiver.py
+└── values
+    ├── encounters-total.txt
     ├── encounters-target-pokemon.txt
     ├── hunt-name.txt
     └── ...
@@ -630,8 +632,10 @@ Im Spiel bist du damit fertig.
 Am PC, in dem Ordner, in den du `receiver.py` gelegt hast. Sobald die ersten Zahlen ankommen, erscheint dort ein neuer Ordner `werte` mit allen Textdateien:
 
 ```
-Dokumente\Irokira├── receiver.py
-└── werte    ├── begegnungen-gesamt.txt
+Dokumente\Irokira
+├── receiver.py
+└── werte
+    ├── begegnungen-gesamt.txt
     ├── begegnungen-ziel-pokemon.txt
     ├── jagd-name.txt
     └── ...
