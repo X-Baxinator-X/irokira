@@ -231,7 +231,7 @@ You do nothing in OBS for parts A and B, and nothing in the game for part C. The
 ### Part A: on the PC (once)
 
 1. Install [Python](https://www.python.org/downloads/) 3.10 or newer.
-2. Download `receiver.py` from [Releases](../../releases) and put it into a folder of its own.
+2. Create a new folder where you can easily find it, for example `Documents\Irokira`. Download `receiver.py` from [Releases](../../releases) and put it in there. **The text files for OBS will appear in this folder later.**
 3. Double-click it to start. On Linux and macOS: `python3 receiver.py`.
 4. If the Windows firewall asks, allow access for **private networks**.
 5. The window shows "Address for the plugin", for example `192.168.178.20`. You will need it in a moment. Keep the window open.
@@ -249,18 +249,34 @@ You do all of this in the plugin menu while the game is running, not in OBS.
 5. Close the menu with **B**. "OBS: active from the next game start" appears. Restart the game, for example with **L + R + Start**.
 6. After the restart, load your save. "OBS: sending" appears. This message only comes the first time, so it does not get in the way later.
 
-You are done in the game now. On the PC, a folder `values` with the text files has appeared next to `receiver.py`.
+You are done in the game now.
+
+### Where are the text files?
+
+On the PC, in the folder where you put `receiver.py`. As soon as the first numbers arrive, a new folder `values` appears there with all the text files:
+
+```
+Documents\Irokira├── receiver.py
+└── values    ├── encounters-total.txt
+    ├── encounters-target-pokemon.txt
+    ├── hunt-name.txt
+    └── ...
+```
+
+- **Can't find the folder?** The window of `receiver.py` shows its path after "Files for OBS".
+- **No `values` folder?** Then no numbers have arrived yet. Check part B, or see [Troubleshooting](#7-troubleshooting).
+- **With the German plugin** the folder is called `werte` and the files have German names.
 
 ### Part C: in OBS, on the PC (once)
 
 You do all of this in the OBS program. The 3DS or the emulator just keeps running.
 
 1. Click **+** under "Sources" and choose **Text (GDI+)**, or **Text (FreeType 2)** on Linux and macOS.
-2. Tick **Read from file** and pick a file from the folder `values`, for example `encounters-total.txt`.
+2. Tick **Read from file**, click **Browse** and go to the folder `values` ([where is it?](#where-are-the-text-files)). Pick a file, for example `encounters-total.txt`.
 3. Set the font, color and size, and drag the text into place.
 4. Repeat this for every value you want to show.
 
-These are the files (the German plugin writes them with German names into the folder `werte`):
+These are the files in the folder `values`:
 
 | File | Content | Example |
 |---|---|---|
@@ -302,6 +318,7 @@ Once everything is set up, only this is left:
 | "OBS: enter the PC address in the menu first" | Step 6, [part B](#part-b-in-the-game-on-the-3ds-or-in-the-emulator-once) |
 | "OBS: active from the next game start" | Restart the game once |
 | "OBS: sending", but nothing arrives on the PC | Is the PC address still correct? Did you allow it in the firewall? |
+| I can't find the text files for OBS | They are in the folder `values` next to `receiver.py`, see [Where are the text files?](#where-are-the-text-files) |
 | "Port 5005 is in use" | The program is already running in another window |
 
 ### Only on the 3DS
@@ -588,7 +605,7 @@ Für Teil A und B musst du nichts in OBS machen, für Teil C nichts im Spiel. Da
 ### Teil A: am PC (einmalig)
 
 1. Installiere [Python](https://www.python.org/downloads/), Version 3.10 oder neuer.
-2. Lade `receiver.py` unter [Releases](../../releases) herunter und lege die Datei in einen eigenen Ordner.
+2. Lege einen neuen Ordner an, den du leicht wiederfindest, zum Beispiel `Dokumente\Irokira`. Lade `receiver.py` unter [Releases](../../releases) herunter und lege die Datei dort hinein. **In diesem Ordner erscheinen später die Textdateien für OBS.**
 3. Starte sie per Doppelklick. Unter Linux und macOS: `python3 receiver.py`.
 4. Fragt die Windows-Firewall nach, erlaube den Zugriff für **private Netzwerke**.
 5. Das Fenster zeigt „Adresse für das Plugin“, zum Beispiel `192.168.178.20`. Die brauchst du gleich. Lass das Fenster offen.
@@ -606,18 +623,34 @@ Das machst du alles im Plugin-Menü, während das Spiel läuft, nicht in OBS.
 5. Schließe das Menü mit **B**. Es erscheint „OBS: ab dem naechsten Spielstart aktiv“. Starte das Spiel neu, zum Beispiel mit **L + R + Start**.
 6. Lade nach dem Neustart deinen Spielstand. Es erscheint „OBS: sendet“. Diese Meldung kommt nur beim ersten Mal, damit sie später nicht stört.
 
-Im Spiel bist du damit fertig. Am PC ist neben `receiver.py` ein Ordner `werte` mit den Textdateien entstanden.
+Im Spiel bist du damit fertig.
+
+### Wo liegen die Textdateien?
+
+Am PC, in dem Ordner, in den du `receiver.py` gelegt hast. Sobald die ersten Zahlen ankommen, erscheint dort ein neuer Ordner `werte` mit allen Textdateien:
+
+```
+Dokumente\Irokira├── receiver.py
+└── werte    ├── begegnungen-gesamt.txt
+    ├── begegnungen-ziel-pokemon.txt
+    ├── jagd-name.txt
+    └── ...
+```
+
+- **Du findest den Ordner nicht?** Das Fenster von `receiver.py` zeigt seinen Pfad hinter „Dateien für OBS“ an.
+- **Es gibt keinen Ordner `werte`?** Dann sind noch keine Zahlen angekommen. Prüfe Teil B oder schau unter [Wenn etwas nicht geht](#7-wenn-etwas-nicht-geht).
+- **Beim englischen Plugin** heißt der Ordner `values`, und die Dateien haben englische Namen.
 
 ### Teil C: in OBS, am PC (einmalig)
 
 Das machst du alles im Programm OBS. Der 3DS oder der Emulator läuft einfach weiter.
 
 1. Klicke bei „Quellen“ auf **+** und wähle **Text (GDI+)**, unter Linux und macOS **Text (FreeType 2)**.
-2. Hake **Aus Datei lesen** an und wähle eine Datei aus dem Ordner `werte`, zum Beispiel `begegnungen-gesamt.txt`.
+2. Hake **Aus Datei lesen** an, klicke auf **Durchsuchen** und gehe in den Ordner `werte` ([wo ist der?](#wo-liegen-die-textdateien)). Wähle eine Datei, zum Beispiel `begegnungen-gesamt.txt`.
 3. Stelle Schrift, Farbe und Größe ein und zieh den Text an seinen Platz.
 4. Wiederhole das für jeden Wert, den du zeigen willst.
 
-Diese Dateien gibt es (das englische Plugin schreibt sie mit englischen Namen in den Ordner `values`):
+Diese Dateien liegen im Ordner `werte`:
 
 | Datei | Inhalt | Beispiel |
 |---|---|---|
@@ -659,6 +692,7 @@ Ist alles eingerichtet, bleibt nur noch das:
 | „OBS: erst im Menue die PC-Adresse eintragen“ | Schritt 6, [Teil B](#teil-b-im-spiel-auf-dem-3ds-oder-im-emulator-einmalig) |
 | „OBS: ab dem naechsten Spielstart aktiv“ | Spiel einmal neu starten |
 | „OBS: sendet“, aber am PC kommt nichts an | Stimmt die PC-Adresse noch? Firewall erlaubt? |
+| Ich finde die Textdateien für OBS nicht | Sie liegen im Ordner `werte` neben `receiver.py`, siehe [Wo liegen die Textdateien?](#wo-liegen-die-textdateien) |
 | „Port 5005 ist belegt“ | Das Programm läuft schon in einem anderen Fenster |
 
 ### Nur auf dem 3DS
