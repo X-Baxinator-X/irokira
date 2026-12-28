@@ -87,10 +87,11 @@ namespace ui
     }
 
     // At the top of the game. Small font, because the system font may flicker every frame
-    static void Counter(const Screen &scr, int corner, const std::string &name, u32 count,
+    static void Counter(const Screen &scr, int corner, const std::string &fullName, u32 count,
                         const std::string &sub, const std::string &sub2, double expected, const Color &color)
     {
         std::string n = std::to_string(count);
+        const std::string name = fullName.substr(0, 19); // fits next to the first opponent
         const std::vector<std::string> rows = Wrap(sub2);
         u32 text = std::max(name.size(), sub.size()) * 6;
         for (const std::string &r : rows)

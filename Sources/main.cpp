@@ -114,6 +114,7 @@ namespace CTRPluginFramework
     static u8   g_lastChain = 0;    // chain the last encounter was counted with. Needed for -1
 
     static Veil g_veil;             // hides a shiny until the player can see it
+    static bool g_findLost = false; // archive not written, reported once the shiny is visible
 
     static Hunt *Active(void)
     {
@@ -185,6 +186,14 @@ namespace CTRPluginFramework
         return ok;
     }
 
+    // Reports a failure at every save, so about once per encounter: until it works again,
+    // the counts are lost when the game ends
+    static void SaveFailed(void)
+    {
+        Log("saving failed");
+        OSD::Notify(T("Irokira: Speichern fehlgeschlagen! SD-Karte gesperrt oder voll?", "Irokira: saving failed! SD card locked or full?"), Color::Red);
+    }
+
     // First the copy, then the original: one of them is always complete. Deleting or
     // renaming is no option, the plugin watcher of Nexus3DS would ask every time
     static void Save(void)
@@ -194,8 +203,8 @@ namespace CTRPluginFramework
         Directory dir;
         Directory::Open(dir, SAVE_DIR, true);
         dir.Close();
-        if (WriteHunts(SAVE_TMP))
-            WriteHunts(SAVE_FILE);
+        if (!WriteHunts(SAVE_TMP) || !WriteHunts(SAVE_FILE))
+            SaveFailed();
     }
 
     static std::string ReadText(const char *path)
@@ -212,14 +221,15 @@ namespace CTRPluginFramework
     }
 
     // All shinies seen, append only
-    static void Archive(const std::string &line)
+    static bool Archive(const std::string &line)
     {
         File f;
         if (File::Open(f, FIND_FILE, File::RWC | File::APPEND) != 0)
-            return;
-        f.WriteLine(line);
-        f.Flush();
+            return false;
+        bool ok = f.WriteLine(line) == 0;
+        ok &= f.Flush() == 0;
         f.Close();
+        return ok;
     }
 
     static bool IsComplete(const std::string &text)
@@ -334,7 +344,11 @@ namespace CTRPluginFramework
         if (!h || g_paused || !AutoCount(*h, info.species))
         {
             if (info.shiny)
-                Archive(FindLine(DateText(Now()), SpeciesName(info.species), nullptr));
+            {
+                g_findLost |= !Archive(FindLine(DateText(Now()), SpeciesName(info.species), nullptr));
+                g_veil.Hide(h ? *h : Hunt());
+                Log("shiny hidden");
+            }
             return;
         }
 
@@ -343,7 +357,7 @@ namespace CTRPluginFramework
 
         if (info.shiny)
         {
-            Archive(FindLine(DateText(Now()), SpeciesName(info.species), h));
+            g_findLost |= !Archive(FindLine(DateText(Now()), SpeciesName(info.species), h));
             g_veil.Hide(*h);
             Log("shiny hidden");
             FoundShiny(*h, info.species);
@@ -417,6 +431,11 @@ namespace CTRPluginFramework
             g_veil.on = false;
         if (hidden && !g_veil.on)
             Log(sparkle ? "shiny shown: animation" : "shiny shown: battle over");
+        if (g_findLost && !g_veil.on)
+        {
+            g_findLost = false;
+            SaveFailed();
+        }
 
         u8 buf[pk7::STORED_SIZE];
         static u32 last[WILD_SLOTS + 1]; // old Pokemon stay in memory
@@ -1108,7 +1127,7 @@ namespace CTRPluginFramework
     {
         std::vector<std::string> names;
         for (const Hunt &h : g_hunts)
-            names.push_back(Utils::Format("%s  (%lu)%s", h.name.c_str(), (unsigned long)Shown(h), h.shinyAt ? "  *Shiny*" : ""));
+            names.push_back(Utils::Format("%s  (%lu)%s", h.name.c_str(), (unsigned long)Shown(h), (&h == Active() ? g_veil.View(h) : h).shinyAt ? "  *Shiny*" : ""));
         names.push_back(T("+ Neue Jagd", "+ New hunt"));
         Keyboard kb(T("Welche Jagd?", "Which hunt?"));
         kb.Populate(names);
@@ -1134,6 +1153,8 @@ namespace CTRPluginFramework
                 p[1] = SpeciesName(s);
             finds.insert(finds.begin(), p);
         }
+        if (g_veil.on && !g_findLost && !finds.empty()) // the newest one is not revealed yet
+            finds.erase(finds.begin());
         if (finds.empty())
         {
             MessageBox(T("Noch keine Shinys im Archiv.", "No shinies in the archive yet."))();
@@ -1247,7 +1268,6 @@ namespace CTRPluginFramework
             h->shinyAt = 0;
             h->shinySpecies = 0;
             g_veil.on = false;
-            SetPaused(false);
             Save();
         }
     }
@@ -1379,7 +1399,7 @@ namespace CTRPluginFramework
         ui::g_english = System::GetSystemLanguage() != LanguageId::German;
         Load();
         Log(Utils::Format("loaded: %d hunts", (int)g_hunts.size()));
-        PluginMenu *menu = new PluginMenu("Irokira", 1, 4, 0,
+        PluginMenu *menu = new PluginMenu("Irokira", 1, 4, 1,
             T("Zählt Begegnungen für Shiny-Jagden in Ultrasonne/Ultramond.", "Counts encounters for shiny hunts in Ultra Sun/Ultra Moon."));
         menu->SynchronizeWithFrame(true);
         menu->ShowWelcomeMessage(false);

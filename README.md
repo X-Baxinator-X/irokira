@@ -22,7 +22,7 @@ The name combines the Japanese words *iro* (color) and *kira* (sparkle), just li
 
 3DS plugin (`.3gx`) for Pokémon Ultra Sun and Ultra Moon (update 1.2). It counts wild encounters and SOS calls automatically, eggs by hand. Not a cheat: it only watches and never changes your Pokémon or your save.
 
-**Status:** Version 1.4 is tested with Ultra Sun on a real 3DS (Nexus3DS) and in the Azahar emulator. Long SOS chains and the shiny animation were only tested in the emulator. Ultra Moon is untested.
+**Status:** Version 1.4.0 was tested with Ultra Sun on a real 3DS (Nexus3DS) and in the Azahar emulator. The fixes in 1.4.1, long SOS chains and the shiny animation were only tested in the emulator. Ultra Moon is untested.
 
 ## Contents
 
@@ -192,7 +192,7 @@ Done. From now on the plugin counts for you and saves after every encounter. Tra
 | **L + Down** | Switch the counter: flat bar, big number, off |
 | **L + Up** | Pause / resume |
 | **L + Right** | +1 by hand |
-| **L + Left** | −1, takes back the last encounter |
+| **L + Left** | −1, takes back the last encounter. A shiny found stays, "Clear shiny found" in the menu removes the gold |
 | **Select** | Menu with all options |
 
 The three displays you switch between with **L + Down**: big number, flat bar, off.
@@ -333,6 +333,7 @@ Once everything is set up, only this is left:
 | "update 1.2 of the game is missing" | Install update 1.2 of the game, the counter does not work without it |
 | The number is not visible | Load your save first, then press **L + Down** |
 | Nothing is counted | Does it say "Paused"? Press **L + Up**. For soft resets only the target counts, check it under "Choose target Pokémon". Is update 1.2 installed? |
+| "saving failed" | Switch the console off and check the lock switch on the SD card and the free space. Until then, new counts are lost when the game ends |
 | One Pokémon too many or too few | **L + Left** or **L + Right** |
 | "cannot read hunts.txt" | Restart the game. If it stays that way, check the SD card. The plugin does not overwrite the file in this state |
 | "OBS: enter the PC address in the menu first" | Step 6, [part B](#part-b-in-the-game-on-the-3ds-or-in-the-emulator-once) |
@@ -413,7 +414,7 @@ Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), g
 
 3DS-Plugin (`.3gx`) für Pokémon Ultrasonne und Ultramond (Update 1.2). Es zählt wilde Begegnungen und SOS-Rufe automatisch, Eier von Hand. Kein Cheat: Es liest nur mit und ändert weder deine Pokémon noch deinen Spielstand.
 
-**Stand:** Version 1.4 ist mit Ultrasonne auf einem echten 3DS (Nexus3DS) und im Emulator Azahar getestet. Lange SOS-Ketten und die Shiny-Animation wurden nur im Emulator getestet. Ultramond ist ungetestet.
+**Stand:** Version 1.4.0 wurde mit Ultrasonne auf einem echten 3DS (Nexus3DS) und im Emulator Azahar getestet. Die Korrekturen in 1.4.1, lange SOS-Ketten und die Shiny-Animation wurden nur im Emulator getestet. Ultramond ist ungetestet.
 
 ## Inhalt
 
@@ -589,7 +590,7 @@ Fertig. Ab jetzt zählt das Plugin mit und speichert nach jeder Begegnung. Train
 | **L + Runter** | Anzeige wechseln: flache Leiste, große Zahl, aus |
 | **L + Hoch** | Pause / weiter |
 | **L + Rechts** | +1 von Hand |
-| **L + Links** | −1, nimmt die letzte Begegnung zurück |
+| **L + Links** | −1, nimmt die letzte Begegnung zurück. Ein Shiny-Fund bleibt, „Shiny-Fund zurücksetzen“ im Menü entfernt das Gold |
 | **Select** | Menü mit allen Optionen |
 
 Zwischen diesen drei Anzeigen wechselst du mit **L + Runter**: große Zahl, flache Leiste, aus.
@@ -730,6 +731,7 @@ Ist alles eingerichtet, bleibt nur noch das:
 | „Update 1.2 des Spiels fehlt“ | Installiere das Update 1.2 des Spiels, ohne das zählt das Plugin nicht |
 | Die Zahl ist nicht zu sehen | Erst den Spielstand laden, dann **L + Runter** drücken |
 | Es wird nichts gezählt | Steht „Pause“ da? **L + Hoch** drücken. Beim Soft-Reset zählt nur das Ziel, prüfe es unter „Ziel-Pokémon wählen“. Update 1.2 installiert? |
+| „Speichern fehlgeschlagen“ | Schalte das Gerät aus und prüfe den Sperrschieber der SD-Karte und den freien Platz. Bis dahin gehen neue Zählungen beim Beenden des Spiels verloren |
 | Ein Pokémon zu viel oder zu wenig | **L + Links** oder **L + Rechts** |
 | „hunts.txt nicht lesbar“ | Spiel neu starten. Bleibt es so, prüfe die SD-Karte. Das Plugin überschreibt die Datei in diesem Zustand nicht |
 | „OBS: erst im Menue die PC-Adresse eintragen“ | Schritt 6, [Teil B](#teil-b-im-spiel-auf-dem-3ds-oder-im-emulator-einmalig) |

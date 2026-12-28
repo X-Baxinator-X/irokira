@@ -64,7 +64,7 @@ int main()
     TopLeft("", 38);
     TopLeft("Alle 9999  Phase 12: 9999", 9999);
     TopLeft("Shiny Schillerpin12\nbei 99999", 99999);
-    ui::Counter(Screen{136}, 0, "Iscalar", 9999, "Kette 255  1/4096", "Alle 9999  Phase 12: 9999", 0.5, Color::White);
+    ui::Counter(Screen{136}, 0, std::string(40, 'W'), 9999, "Kette 255  1/4096", "Alle 9999  Phase 12: 9999", 0.5, Color::White);
     assert(ui::Wrap("").empty() && ui::Wrap("Alle 131  Phase 2: 9").size() == 1 && ui::Wrap("Alle 9999  Phase 12: 9999").size() == 2);
     assert(ui::Wrap("Shiny Inkay\nat 38")[0] == "Shiny Inkay at 38" && ui::Wrap("Shiny Iscalar\nbei 1307")[1] == "bei 1307");
 
