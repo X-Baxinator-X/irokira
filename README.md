@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <b><a href="https://github.com/X-Baxinator-X/irokira/releases/latest">⬇ Download</a></b>
+</p>
+
+<p align="center">
   <b><a href="#english">English</a> · <a href="#deutsch">Deutsch</a></b>
 </p>
 
@@ -22,7 +26,7 @@ The name combines the Japanese words *iro* (color) and *kira* (sparkle), just li
 
 3DS plugin (`.3gx`) for Pokémon Ultra Sun and Ultra Moon (version 1.0 or update 1.2). It counts wild encounters and SOS calls automatically, eggs by hand. Not a cheat: it only watches and never changes your Pokémon or your save.
 
-**Status:** Ultra Sun and Ultra Moon with update 1.2 were tested on a real 3DS (Nexus3DS) and in the Azahar emulator. Version 1.0 of both games, long SOS chains and the shiny animation were only tested in the emulator.
+**Status:** Ultra Sun and Ultra Moon with update 1.2 were tested on a real 3DS (Nexus3DS) and in the Azahar emulator. Version 1.0 of both games and the shiny animation were only tested in the emulator. SOS chains were tested in the game up to 11 helpers, longer chains only by automatic tests.
 
 ## Contents
 
@@ -50,30 +54,35 @@ The name combines the Japanese words *iro* (color) and *kira* (sparkle), just li
 
 You always need this, on the 3DS as well as in the emulator:
 
-1. **Pokémon Ultra Sun or Ultra Moon, version 1.0 (no update) or update 1.2.** Update 1.1 is untested.
+1. **Pokémon Ultra Sun or Ultra Moon, version 1.0 (no update) or update 1.2.** The game shows its version in the main menu on the lower screen, for example "Ver. 1.2". Update 1.1 is untested.
 2. **The plugin:** Download [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx).
-3. **Note the folder for your game.** This is where the plugin goes in the next step:
 
-   | Game | Folder |
-   |---|---|
-   | Ultra Sun | `luma/plugins/00040000001B5000/` |
-   | Ultra Moon | `luma/plugins/00040000001B5100/` |
-
-There must be only one `.3gx` file in that folder, because only one plugin runs per game.
+On the 3DS you also need a modded console, step 2 explains how to check.
 
 Continue with [step 2 for the 3DS](#2-set-up-on-the-3ds) or [step 3 for the emulator](#3-set-up-in-the-azahar-emulator).
 
 ## 2. Set up on the 3DS
 
-**You also need** a 3DS or 2DS with **Luma3DS version 13 or newer**, or Nexus3DS, and a card reader for the SD card. [3ds.hacks.guide](https://3ds.hacks.guide) explains how to set up Luma3DS.
+**Your 3DS must be modded.** A 3DS straight from the shop cannot load plugins. It needs the custom firmware **Luma3DS version 13 or newer**, or **Nexus3DS**, a variant of Luma3DS. This works on every 3DS and 2DS.
+
+**How to check:** Turn on the 3DS and press **L + D-Pad Down + Select** on the home menu. If a menu called "Rosalina" opens, your console is modded and you can go on. If nothing happens, it is not. [3ds.hacks.guide](https://3ds.hacks.guide) explains how to change that.
+
+**You also need** a way to put the SD card into your PC, for example a card reader.
 
 **Older models:** On consoles without "New" in the name (3DS, 3DS XL, 2DS), Luma3DS handles the memory for plugins differently. Irokira has not been tested there. If the game does not start, turn the plugin loader off again.
 
 ### Copy the plugin
 
-1. Turn off the 3DS and put the SD card into your PC.
-2. Copy `Irokira.3gx` to the folder from step 1 on the SD card. Create any folders that are missing.
-3. Put the SD card back into the 3DS and turn it on.
+1. Turn off the 3DS and put the SD card into your PC. It shows up like a USB stick.
+2. On the SD card, create these folders one inside the other, if they don't exist yet. The folder `luma` is usually already there:
+
+   | Game | Folders |
+   |---|---|
+   | Ultra Sun | `luma` → `plugins` → `00040000001B5000` |
+   | Ultra Moon | `luma` → `plugins` → `00040000001B5100` |
+
+3. Copy `Irokira.3gx` into the innermost folder, the one with the long number. It must be the only `.3gx` file there, because only one plugin runs per game.
+4. Put the SD card back into the 3DS and turn it on.
 
 ### Turn on the plugin loader
 
@@ -101,7 +110,7 @@ Skip this if Ultra Sun or Ultra Moon already runs in Azahar.
 1. In Azahar, choose **File → Install CIA...** and pick the file of your game.
 2. If you have update 1.2, install it the same way. The counter also works without an update.
 3. If Azahar says that the file is encrypted, it cannot use it. The message links to an explanation by the Azahar team.
-4. Start the game once and check that it runs. The main menu of the game shows "Ver. 1.2" on the lower screen.
+4. Start the game once and check that it runs. The main menu of the game shows the version on the lower screen, for example "Ver. 1.2".
 
 ### Copy the plugin
 
@@ -176,7 +185,10 @@ The numbers in the picture match the steps:
    | Soft reset | static encounters, legendaries | only the target |
    | Eggs (Masuda) | breeding | by hand only, with **L + Right** |
 
-At the bottom right you briefly see "New hunt: Inkay (target recognized)". If the plugin does not know the name, it asks first. Choose "Change the name" to correct a typo. Later you can do that with **Select** under "Rename hunt", which also offers to set the target. The target alone is under "Choose target Pokémon".
+At the bottom right you briefly see "New hunt: Inkay (target recognized)".
+
+- **Name not known?** The plugin asks first. Choose "Change the name" to fix a typo.
+- **Change it later:** Press **Select**. "Rename hunt" changes the name and can set the target too. "Choose target Pokémon" changes only the target.
 
 Done. From now on the plugin counts for you and saves after every encounter. Trainer battles don't count. It detects the Shiny Charm in your bag by itself. In an SOS chain, the odds shown are those for the next helper.
 
@@ -249,7 +261,7 @@ You do nothing in OBS for parts A and B, and nothing in the game for part C. The
 
 1. Install [Python](https://www.python.org/downloads/) 3.10 or newer.
 2. Create a new folder where you can easily find it, for example `Documents\Irokira`. Download [`receiver.py`](../../releases/latest/download/receiver.py) and put it in there. **The text files for OBS will appear in this folder later.**
-3. Double-click it to start. On Linux and macOS: `python3 receiver.py`.
+3. Double-click it to start. A window with text opens. If the file opens in an editor instead, or Windows asks which app to use, right-click it and choose **Open with → Python**. On Linux and macOS: `python3 receiver.py`.
 4. If the Windows firewall asks, allow access for **private networks**.
 5. The window shows "Address for the plugin", for example `192.168.178.20`. You will need it in a moment. Keep the window open.
 
@@ -341,6 +353,7 @@ Once everything is set up, only this is left:
 | "OBS: sending", but nothing arrives on the PC | Is the PC address still correct? Did you allow it in the firewall? |
 | I can't find the text files for OBS | They are in the folder `values` next to `receiver.py`, see [Where are the text files?](#where-are-the-text-files) |
 | "Port 5005 is in use" | The program is already running in another window |
+| The window of `receiver.py` closes right away | Python is missing or too old. Install it, see [part A](#part-a-on-the-pc-once) |
 
 ### Only on the 3DS
 
@@ -414,7 +427,7 @@ Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), g
 
 3DS-Plugin (`.3gx`) für Pokémon Ultrasonne und Ultramond (Version 1.0 oder Update 1.2). Es zählt wilde Begegnungen und SOS-Rufe automatisch, Eier von Hand. Kein Cheat: Es liest nur mit und ändert weder deine Pokémon noch deinen Spielstand.
 
-**Stand:** Ultrasonne und Ultramond mit Update 1.2 wurden auf einem echten 3DS (Nexus3DS) und im Emulator Azahar getestet. Version 1.0 beider Spiele, lange SOS-Ketten und die Shiny-Animation wurden nur im Emulator getestet.
+**Stand:** Ultrasonne und Ultramond mit Update 1.2 wurden auf einem echten 3DS (Nexus3DS) und im Emulator Azahar getestet. Version 1.0 beider Spiele und die Shiny-Animation wurden nur im Emulator getestet. SOS-Ketten wurden im Spiel bis 11 Helfer getestet, längere nur mit automatischen Tests.
 
 ## Inhalt
 
@@ -442,30 +455,35 @@ Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), g
 
 Das brauchst du immer, egal ob 3DS oder Emulator:
 
-1. **Pokémon Ultrasonne oder Ultramond, Version 1.0 (ohne Update) oder Update 1.2.** Update 1.1 ist ungetestet.
+1. **Pokémon Ultrasonne oder Ultramond, Version 1.0 (ohne Update) oder Update 1.2.** Das Spiel zeigt seine Version im Hauptmenü auf dem unteren Bildschirm, zum Beispiel „Ver. 1.2“. Update 1.1 ist ungetestet.
 2. **Das Plugin:** Lade [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) herunter.
-3. **Merk dir den Ordner für dein Spiel.** Dorthin kommt das Plugin gleich:
 
-   | Spiel | Ordner |
-   |---|---|
-   | Ultrasonne | `luma/plugins/00040000001B5000/` |
-   | Ultramond | `luma/plugins/00040000001B5100/` |
-
-In dem Ordner darf nur eine `.3gx`-Datei liegen, denn es läuft immer nur ein Plugin pro Spiel.
+Auf dem 3DS brauchst du außerdem ein gemoddetes Gerät, wie du das prüfst, steht in Schritt 2.
 
 Weiter geht es mit [Schritt 2 für den 3DS](#2-auf-dem-3ds-einrichten) oder [Schritt 3 für den Emulator](#3-im-emulator-azahar-einrichten).
 
 ## 2. Auf dem 3DS einrichten
 
-**Du brauchst zusätzlich** einen 3DS oder 2DS mit **Luma3DS ab Version 13** oder Nexus3DS und einen Kartenleser für die SD-Karte. Wie man Luma3DS einrichtet, steht auf [3ds.hacks.guide](https://3ds.hacks.guide).
+**Dein 3DS muss gemoddet sein.** Ein 3DS, wie er aus dem Laden kommt, kann keine Plugins laden. Er braucht die Custom Firmware **Luma3DS ab Version 13** oder **Nexus3DS**, eine Variante von Luma3DS. Das geht auf jedem 3DS und 2DS.
+
+**So prüfst du es:** Schalte den 3DS ein und drücke im Home-Menü **L + Steuerkreuz runter + Select**. Geht ein Menü namens „Rosalina“ auf, ist dein Gerät gemoddet und es kann weitergehen. Passiert nichts, ist es das nicht. Wie man das ändert, steht auf [3ds.hacks.guide](https://3ds.hacks.guide) (englisch).
+
+**Außerdem brauchst du** eine Möglichkeit, die SD-Karte an den PC zu stecken, zum Beispiel einen Kartenleser.
 
 **Ältere Modelle:** Auf Geräten ohne „New“ im Namen (3DS, 3DS XL, 2DS) geht Luma3DS mit dem Speicher für Plugins anders um. Dort ist Irokira nicht getestet. Startet das Spiel nicht, schalte den Plugin Loader wieder aus.
 
 ### Plugin kopieren
 
-1. Schalte den 3DS aus und stecke die SD-Karte in den PC.
-2. Kopiere `Irokira.3gx` auf der SD-Karte in den Ordner aus Schritt 1. Fehlende Ordner legst du einfach an.
-3. Stecke die SD-Karte wieder in den 3DS und schalte ihn ein.
+1. Schalte den 3DS aus und stecke die SD-Karte in den PC. Sie erscheint wie ein USB-Stick.
+2. Lege auf der SD-Karte diese Ordner ineinander an, falls es sie noch nicht gibt. Den Ordner `luma` gibt es meist schon:
+
+   | Spiel | Ordner |
+   |---|---|
+   | Ultrasonne | `luma` → `plugins` → `00040000001B5000` |
+   | Ultramond | `luma` → `plugins` → `00040000001B5100` |
+
+3. Kopiere `Irokira.3gx` in den innersten Ordner, also den mit der langen Nummer. Dort darf keine andere `.3gx`-Datei liegen, denn es läuft immer nur ein Plugin pro Spiel.
+4. Stecke die SD-Karte wieder in den 3DS und schalte ihn ein.
 
 ### Plugin-Loader einschalten
 
@@ -493,7 +511,7 @@ Läuft Ultrasonne oder Ultramond schon in Azahar, überspringst du das.
 1. Wähle in Azahar **Datei → CIA installieren...** und dann die Datei deines Spiels.
 2. Hast du das Update 1.2, installierst du es genauso. Der Zähler läuft auch ohne Update.
 3. Meldet Azahar, dass die Datei verschlüsselt ist, kann es sie nicht benutzen. In der Meldung steht ein Link mit einer Erklärung der Azahar-Entwickler.
-4. Starte das Spiel einmal und schau, ob es läuft. Im Hauptmenü des Spiels steht auf dem unteren Bildschirm „Ver. 1.2“.
+4. Starte das Spiel einmal und schau, ob es läuft. Im Hauptmenü des Spiels steht auf dem unteren Bildschirm die Version, zum Beispiel „Ver. 1.2“.
 
 ### Plugin kopieren
 
@@ -574,7 +592,10 @@ Die Nummern im Bild passen zu den Schritten:
    | Soft-Reset | feste Begegnungen, Legendäre | nur das Ziel |
    | Eier (Masuda) | Zucht | nur von Hand mit **L + Rechts** |
 
-Unten rechts steht kurz „Neue Jagd: Iscalar (Ziel erkannt)“. Kennt das Plugin den Namen nicht, fragt es vorher nach. Mit „Namen ändern“ verbesserst du einen Tippfehler. Später geht das mit **Select** unter „Jagd umbenennen“, dort kannst du auch gleich das Ziel setzen. Nur das Ziel änderst du unter „Ziel-Pokémon wählen“.
+Unten rechts steht kurz „Neue Jagd: Iscalar (Ziel erkannt)“.
+
+- **Name unbekannt?** Das Plugin fragt vorher nach. Mit „Namen ändern“ verbesserst du einen Tippfehler.
+- **Später ändern:** Drücke **Select**. „Jagd umbenennen“ ändert den Namen und kann auch gleich das Ziel setzen. „Ziel-Pokémon wählen“ ändert nur das Ziel.
 
 Fertig. Ab jetzt zählt das Plugin mit und speichert nach jeder Begegnung. Trainerkämpfe zählen nicht. Den Schillerpin erkennt es selbst in deinem Beutel. In einer SOS-Kette gilt die angezeigte Chance für den nächsten Helfer.
 
@@ -647,7 +668,7 @@ Für Teil A und B musst du nichts in OBS machen, für Teil C nichts im Spiel. Da
 
 1. Installiere [Python](https://www.python.org/downloads/), Version 3.10 oder neuer.
 2. Lege einen neuen Ordner an, den du leicht wiederfindest, zum Beispiel `Dokumente\Irokira`. Lade [`receiver.py`](../../releases/latest/download/receiver.py) herunter und lege die Datei dort hinein. **In diesem Ordner erscheinen später die Textdateien für OBS.**
-3. Starte sie per Doppelklick. Unter Linux und macOS: `python3 receiver.py`.
+3. Starte sie per Doppelklick. Ein Fenster mit Text geht auf. Öffnet sich die Datei stattdessen in einem Editor, oder fragt Windows, mit welcher App, klicke sie mit der rechten Maustaste an und wähle **Öffnen mit → Python**. Unter Linux und macOS: `python3 receiver.py`.
 4. Fragt die Windows-Firewall nach, erlaube den Zugriff für **private Netzwerke**.
 5. Das Fenster zeigt „Adresse für das Plugin“, zum Beispiel `192.168.178.20`. Die brauchst du gleich. Lass das Fenster offen.
 
@@ -739,6 +760,7 @@ Ist alles eingerichtet, bleibt nur noch das:
 | „OBS: sendet“, aber am PC kommt nichts an | Stimmt die PC-Adresse noch? Firewall erlaubt? |
 | Ich finde die Textdateien für OBS nicht | Sie liegen im Ordner `werte` neben `receiver.py`, siehe [Wo liegen die Textdateien?](#wo-liegen-die-textdateien) |
 | „Port 5005 ist belegt“ | Das Programm läuft schon in einem anderen Fenster |
+| Das Fenster von `receiver.py` geht sofort wieder zu | Python fehlt oder ist zu alt. Installiere es, siehe [Teil A](#teil-a-am-pc-einmalig) |
 
 ### Nur auf dem 3DS
 
