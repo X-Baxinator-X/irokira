@@ -28,6 +28,13 @@ The name combines the Japanese words *iro* (color) and *kira* (sparkle), just li
 
 **Status:** Ultra Sun and Ultra Moon with update 1.2 were tested on a real 3DS (Nexus3DS) and in the Azahar emulator. Version 1.0 of both games and the shiny animation were only tested in the emulator. SOS chains were tested in the game up to 11 helpers, longer chains only by automatic tests.
 
+**The two files to download**
+
+| File | What it does | Do you need it? |
+|---|---|---|
+| [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) | The counter itself. It runs together with the game on the 3DS or in the emulator, counts for you and shows the numbers on the screen. | Always |
+| [`receiver.py`](../../releases/latest/download/receiver.py) | A small program for the PC. It receives the numbers from the game and saves them as text files, so OBS can show them in your stream. | Only for streaming with OBS |
+
 ## Contents
 
 **First, for both**
@@ -428,6 +435,13 @@ Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), g
 3DS-Plugin (`.3gx`) für Pokémon Ultrasonne und Ultramond (Version 1.0 oder Update 1.2). Es zählt wilde Begegnungen und SOS-Rufe automatisch, Eier von Hand. Kein Cheat: Es liest nur mit und ändert weder deine Pokémon noch deinen Spielstand.
 
 **Stand:** Ultrasonne und Ultramond mit Update 1.2 wurden auf einem echten 3DS (Nexus3DS) und im Emulator Azahar getestet. Version 1.0 beider Spiele und die Shiny-Animation wurden nur im Emulator getestet. SOS-Ketten wurden im Spiel bis 11 Helfer getestet, längere nur mit automatischen Tests.
+
+**Die beiden Dateien zum Herunterladen**
+
+| Datei | Was sie macht | Brauchst du sie? |
+|---|---|---|
+| [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) | Der Zähler selbst. Er läuft zusammen mit dem Spiel auf dem 3DS oder im Emulator, zählt für dich und zeigt die Zahlen auf dem Bildschirm. | Immer |
+| [`receiver.py`](../../releases/latest/download/receiver.py) | Ein kleines Programm für den PC. Es empfängt die Zahlen vom Spiel und speichert sie als Textdateien, damit OBS sie in deinem Stream zeigen kann. | Nur zum Streamen mit OBS |
 
 ## Inhalt
 
