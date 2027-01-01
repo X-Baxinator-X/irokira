@@ -1332,9 +1332,14 @@ namespace CTRPluginFramework
         MessageBox(T("Deutsch. Das Menü wechselt beim nächsten Spielstart.", "English. The menu changes at the next game start."))();
     }
 
+    static int g_gameVersion = 0; // 12, 10 or 0, see GameVersion()
+
     static void ShowHelp(MenuEntry *entry)
     {
-        MessageBox("Irokira", T(
+        const bool moon = Process::GetTitleID() == 0x00040000001B5100;
+        const std::string game = std::string(moon ? T("Ultramond", "Ultra Moon") : T("Ultrasonne", "Ultra Sun")) + " "
+            + (g_gameVersion == 12 ? "1.2" : g_gameVersion == 10 ? "1.0" : T("(Version unbekannt)", "(unknown version)"));
+        MessageBox("Irokira", T("Spiel: ", "Game: ") + game + "\n\n" + T(
             "Zählt Begegnungen automatisch (wild, SOS, Soft-Reset).\n"
             "Eier (Masuda) und Geschenk-Pokémon: von Hand mit L + Rechts.\n\n"
             "L + Start  : Tasten-Panel\n"
@@ -1421,7 +1426,7 @@ namespace CTRPluginFramework
         ui::g_english = System::GetSystemLanguage() != LanguageId::German;
         Load();
         Log(Utils::Format("loaded: %d hunts", (int)g_hunts.size()));
-        PluginMenu *menu = new PluginMenu("Irokira", 1, 4, 2,
+        PluginMenu *menu = new PluginMenu("Irokira", 1, 4, 3,
             T("Zählt Begegnungen für Shiny-Jagden in Ultrasonne/Ultramond.", "Counts encounters for shiny hunts in Ultra Sun/Ultra Moon."));
         menu->SynchronizeWithFrame(true);
         menu->ShowWelcomeMessage(false);
@@ -1429,7 +1434,7 @@ namespace CTRPluginFramework
         g_memOk = Process::CheckAddress(ADDR_WILD, MEMPERM_READ)
                && Process::CheckAddress(ADDR_SOS_HELPER + pk7::STORED_SIZE - 1, MEMPERM_READ);
 
-        const int version = GameVersion();
+        const int version = g_gameVersion = GameVersion();
         g_rightVersion = version != 0;
         if (version == 10)
             UseCodeOf10();

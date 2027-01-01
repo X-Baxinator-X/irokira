@@ -61,7 +61,7 @@ The name combines the Japanese words *iro* (color) and *kira* (sparkle), just li
 
 You always need this, on the 3DS as well as in the emulator:
 
-1. **Pokémon Ultra Sun or Ultra Moon, version 1.0 (no update) or update 1.2.** With update 1.2, the main menu of the game shows "Ver. 1.2" at the top right of the lower screen. If nothing is shown there, you have version 1.0. Update 1.1 is untested.
+1. **Pokémon Ultra Sun or Ultra Moon, version 1.0 (no update) or update 1.2.** Not sure which one you have? Just set everything up: Irokira shows your game and its version at the top of **Select → Help / buttons**. Update 1.1 is untested.
 2. **The plugin:** Download [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx).
 
 On the 3DS you also need a modded console, step 2 explains how to check.
@@ -117,7 +117,7 @@ Skip this if Ultra Sun or Ultra Moon already runs in Azahar.
 1. In Azahar, choose **File → Install CIA...** and pick the file of your game.
 2. If you have update 1.2, install it the same way. The counter also works without an update.
 3. If Azahar says that the file is encrypted, it cannot use it. The message links to an explanation by the Azahar team.
-4. Start the game once and check that it runs. With update 1.2, the main menu of the game shows "Ver. 1.2" on the lower screen, with version 1.0 nothing.
+4. Start the game once and check that it runs.
 
 ### Copy the plugin
 
@@ -349,7 +349,7 @@ Once everything is set up, only this is left:
 | Problem | Solution |
 |---|---|
 | Nothing happens when the game starts | Is the plugin loader on? Is the file in the right folder? Is it the only `.3gx` there? |
-| "unknown game version" | The counter needs version 1.0 (no update) or update 1.2. With update 1.1, install update 1.2 |
+| "unknown game version" | The counter needs version 1.0 (no update) or update 1.2. With update 1.1, install update 1.2. When it works, **Select → Help / buttons** shows the version |
 | The number is not visible | Load your save first, then press **L + Down** |
 | Nothing is counted | Does it say "Paused"? Press **L + Up**. For soft resets only the target counts, check it under "Choose target Pokémon". |
 | "saving failed" | Switch the console off and check the lock switch on the SD card and the free space. Until then, new counts are lost when the game ends |
@@ -469,7 +469,7 @@ Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), g
 
 Das brauchst du immer, egal ob 3DS oder Emulator:
 
-1. **Pokémon Ultrasonne oder Ultramond, Version 1.0 (ohne Update) oder Update 1.2.** Mit Update 1.2 steht im Hauptmenü des Spiels auf dem unteren Bildschirm oben rechts „Ver. 1.2“. Steht dort nichts, hast du Version 1.0. Update 1.1 ist ungetestet.
+1. **Pokémon Ultrasonne oder Ultramond, Version 1.0 (ohne Update) oder Update 1.2.** Du weißt nicht, welche du hast? Richte einfach alles ein: Irokira zeigt dein Spiel und seine Version oben unter **Select → Hilfe / Tasten**. Update 1.1 ist ungetestet.
 2. **Das Plugin:** Lade [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) herunter.
 
 Auf dem 3DS brauchst du außerdem ein gemoddetes Gerät, wie du das prüfst, steht in Schritt 2.
@@ -525,7 +525,7 @@ Läuft Ultrasonne oder Ultramond schon in Azahar, überspringst du das.
 1. Wähle in Azahar **Datei → CIA installieren...** und dann die Datei deines Spiels.
 2. Hast du das Update 1.2, installierst du es genauso. Der Zähler läuft auch ohne Update.
 3. Meldet Azahar, dass die Datei verschlüsselt ist, kann es sie nicht benutzen. In der Meldung steht ein Link mit einer Erklärung der Azahar-Entwickler.
-4. Starte das Spiel einmal und schau, ob es läuft. Mit Update 1.2 steht im Hauptmenü des Spiels auf dem unteren Bildschirm „Ver. 1.2“, bei Version 1.0 nichts.
+4. Starte das Spiel einmal und schau, ob es läuft.
 
 ### Plugin kopieren
 
@@ -763,7 +763,7 @@ Ist alles eingerichtet, bleibt nur noch das:
 | Problem | Lösung |
 |---|---|
 | Beim Spielstart passiert nichts | Plugin-Loader an? Datei im richtigen Ordner? Nur eine `.3gx` darin? |
-| „Spielversion unbekannt“ | Der Zähler braucht Version 1.0 (ohne Update) oder Update 1.2. Mit Update 1.1 installiere das Update 1.2 |
+| „Spielversion unbekannt“ | Der Zähler braucht Version 1.0 (ohne Update) oder Update 1.2. Mit Update 1.1 installiere das Update 1.2. Klappt es, zeigt **Select → Hilfe / Tasten** die Version |
 | Die Zahl ist nicht zu sehen | Erst den Spielstand laden, dann **L + Runter** drücken |
 | Es wird nichts gezählt | Steht „Pause“ da? **L + Hoch** drücken. Beim Soft-Reset zählt nur das Ziel, prüfe es unter „Ziel-Pokémon wählen“. |
 | „Speichern fehlgeschlagen“ | Schalte das Gerät aus und prüfe den Sperrschieber der SD-Karte und den freien Platz. Bis dahin gehen neue Zählungen beim Beenden des Spiels verloren |
