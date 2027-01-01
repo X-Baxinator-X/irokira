@@ -18,6 +18,11 @@ SOURCES 	:= 	Sources
 
 PSF 		:= 	irokira.plgInfo
 
+# The version is only kept in irokira.plgInfo, the code gets it from here
+PLG_VERSION	=	$(shell sed -n 's/^ *$(1): *//p' $(TOPDIR)/$(PSF) | tr -d '\r')
+DEFINES		:=	-DIROKIRA_MAJOR=$(call PLG_VERSION,Major) -DIROKIRA_MINOR=$(call PLG_VERSION,Minor) \
+			-DIROKIRA_REVISION=$(call PLG_VERSION,Revision)
+
 # Folder whose contents are packed into a RomFS image and embedded in the 3gx
 # (passed to 3gxtool with -b). Leave empty, or point to a missing folder, to disable.
 ROMFS_DIR	?=
@@ -29,7 +34,7 @@ ARCH	:=	-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 
 CFLAGS	:=	-mword-relocations -Wno-psabi \
  			-ffunction-sections -fdata-sections -fno-strict-aliasing \
-			$(ARCH) $(BUILD_FLAGS) $(G)
+			$(ARCH) $(BUILD_CFLAGS) $(G)
 
 CFLAGS		+=	$(INCLUDE) -D__3DS__ $(DEFINES)
 

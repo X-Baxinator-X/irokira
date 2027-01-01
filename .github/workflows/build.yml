@@ -1,0 +1,49 @@
+# Builds Irokira.3gx and runs the PC tests on every push.
+# The built plugin is attached to the run as "Irokira"; releases use exactly that file.
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm:20260610
+    steps:
+      - name: Tools for CTRPF and 3gxtool
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends cmake g++ python3 git ca-certificates
+
+      - uses: actions/checkout@v4
+
+      - name: Cache CTRPF and 3gxtool
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /opt/devkitpro/libctrpf
+            /opt/devkitpro/tools/bin/3gxtool
+          key: ctrpf-${{ hashFiles('tools/setup-ctrpf.sh') }}-devkitarm-20260610
+
+      - name: Build CTRPF and 3gxtool
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: tools/setup-ctrpf.sh "$RUNNER_TEMP/ctrpf"
+
+      - name: Build the plugin
+        run: make
+
+      - name: Tests
+        run: tools/test.sh
+
+      - name: Collect files
+        run: |
+          mkdir -p out
+          cp irokira-release.3gx out/Irokira.3gx
+          cp obs/receiver.py out/
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Irokira
+          path: out/

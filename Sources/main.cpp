@@ -1426,7 +1426,7 @@ namespace CTRPluginFramework
         ui::g_english = System::GetSystemLanguage() != LanguageId::German;
         Load();
         Log(Utils::Format("loaded: %d hunts", (int)g_hunts.size()));
-        PluginMenu *menu = new PluginMenu("Irokira", 1, 4, 3,
+        PluginMenu *menu = new PluginMenu("Irokira", IROKIRA_MAJOR, IROKIRA_MINOR, IROKIRA_REVISION,
             T("Zählt Begegnungen für Shiny-Jagden in Ultrasonne/Ultramond.", "Counts encounters for shiny hunts in Ultra Sun/Ultra Moon."));
         menu->SynchronizeWithFrame(true);
         menu->ShowWelcomeMessage(false);
