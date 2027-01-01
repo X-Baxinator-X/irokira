@@ -10,6 +10,7 @@
 #include "species_de.hpp"
 #include "species_en.hpp"
 #include "hunt.hpp"
+#include "encounter.hpp"
 
 #include <math.h>
 #include <stdio.h>

@@ -58,8 +58,6 @@
     static bool g_charm = false;    // Shiny Charm in the bag
     static bool g_ingame = false;   // save loaded? No counter before that (it flickers while loading)
 
-    static u32  g_seen[16] = {0};   // encryption constants seen last
-    static int  g_seenPos = 0;
     static u16  g_lastSpecies = 0;
     static SosChain g_chain;        // for the counter and the odds
     static u8   g_lastChain = 0;    // chain the last encounter was counted with. Needed for -1

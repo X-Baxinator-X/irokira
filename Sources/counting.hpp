@@ -2,19 +2,7 @@
     // ---------------------------------------------------------------
     // Detect encounters
     // ---------------------------------------------------------------
-    static bool Seen(u32 ec)
-    {
-        for (u32 s : g_seen)
-            if (s == ec)
-                return true;
-        return false;
-    }
-
-    static void Remember(u32 ec)
-    {
-        g_seen[g_seenPos] = ec;
-        g_seenPos = (g_seenPos + 1) % 16;
-    }
+    static encounter::Detector g_detector; // rules in encounter.hpp
 
     // By hand: +1 counts as the target, -1 takes back the last encounter
     static void CountByHand(Hunt &h, bool up)
@@ -74,30 +62,25 @@
         }
 
         u8 buf[pk7::STORED_SIZE];
-        static u32 last[WILD_SLOTS + 1]; // old Pokemon stay in memory
+        u32 own = 0;
+        Process::Read32(ADDR_TRAINER_ID, own);
         for (u32 slot = 0; slot <= WILD_SLOTS; slot++) // the last slot is the SOS helper
         {
             memcpy(buf, (const void *)(slot < WILD_SLOTS ? ADDR_WILD + slot * WILD_STRIDE : ADDR_SOS_HELPER), sizeof(buf));
             pk7::Info info;
             if (!pk7::Parse(buf, info))
                 continue;
-            if (info.ec == last[slot])
+            const encounter::Result found = g_detector.Check(slot, info.ec, info.id, own);
+            if (found == encounter::NONE)
                 continue;
-            last[slot] = info.ec;
-            if (Seen(info.ec))
-                continue;
-            Remember(info.ec);
-            // Wild Pokemon carry the player's trainer ID, those of trainers do not
-            u32 own = 0;
-            Process::Read32(ADDR_TRAINER_ID, own);
             static int logged = 0;
             if (logged < 20)
             {
                 logged++;
                 Log(Utils::Format("battle: slot %u, species %u, %s", (unsigned)slot, (unsigned)info.species,
-                                  info.id == own ? "wild" : "trainer"));
+                                  found == encounter::WILD ? "wild" : "trainer"));
             }
-            if (info.id != own)
+            if (found != encounter::WILD)
                 continue;
             if (slot == 0) // a new battle, so the last one is over
                 g_veil.on = false;
