@@ -259,6 +259,8 @@ Das Spiel selbst bekommt die L-Kürzel nicht mit. **L + R + Start** ist weiter d
 
 Alle Daten liegen auf der SD-Karte in `luma/plugins/Irokira/`, im Emulator im Ordner `sdmc`. Kopiere den Ordner ab und zu woandershin, dann hast du eine Sicherung. Lösche ihn nur, wenn du deine Zählerstände loswerden willst.
 
+**Kommst du von Version 1.4 oder älter?** Version 1.5 speichert die Jagden in `hunts.ini` statt in `hunts.txt` und übernimmt sie beim ersten Start von selbst. `hunts.txt` bleibt unverändert liegen, eine ältere Version findet deine Jagden also weiterhin, so wie sie vor dem Update waren.
+
 ## 6. Zahlen in OBS anzeigen
 
 Das Plugin schickt seine Zahlen an ein kleines Programm auf deinem PC, den Empfänger. Der schreibt jede Zahl in eine eigene Textdatei, und OBS zeigt diese Dateien an. Du richtest drei Dinge ein, in dieser Reihenfolge:

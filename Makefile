@@ -135,6 +135,8 @@ DEPENDS	:=	$(OFILES:.o=.d)
 
 $(OUTPUT) : $(basename $(OUTPUT)).elf $(ROMFS)
 $(basename $(OUTPUT)).elf : $(OFILES)
+# a new version number in the plgInfo must end up in the code
+$(OFILES) : $(TOPDIR)/$(PSF)
 #---------------------------------------------------------------------------------
 # you need a rule like this for each extension you use as binary data
 #---------------------------------------------------------------------------------

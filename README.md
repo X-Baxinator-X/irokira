@@ -253,6 +253,8 @@ The game does not see the L shortcuts. **L + R + Start** is still the normal sof
 
 All data is on the SD card in `luma/plugins/Irokira/`, in the emulator inside the folder `sdmc`. Copy it somewhere else now and then to have a backup. Only delete it if you want to get rid of your counts.
 
+**Coming from version 1.4 or older?** Version 1.5 keeps the hunts in `hunts.ini` instead of `hunts.txt` and moves them over by itself at the first start. `hunts.txt` stays as it is, so an older version still finds your hunts, as they were before the update.
+
 ## 6. Show the numbers in OBS
 
 The plugin sends its numbers to a small program on your PC, the receiver. The receiver writes each number to its own text file, and OBS displays these files. You set up three things, in this order:
