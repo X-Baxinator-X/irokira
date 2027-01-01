@@ -54,7 +54,7 @@ The name combines the Japanese words *iro* (color) and *kira* (sparkle), just li
 
 You always need this, on the 3DS as well as in the emulator:
 
-1. **Pokémon Ultra Sun or Ultra Moon, version 1.0 (no update) or update 1.2.** The game shows its version in the main menu on the lower screen, for example "Ver. 1.2". Update 1.1 is untested.
+1. **Pokémon Ultra Sun or Ultra Moon, version 1.0 (no update) or update 1.2.** With update 1.2, the main menu of the game shows "Ver. 1.2" at the top right of the lower screen. If nothing is shown there, you have version 1.0. Update 1.1 is untested.
 2. **The plugin:** Download [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx).
 
 On the 3DS you also need a modded console, step 2 explains how to check.
@@ -110,7 +110,7 @@ Skip this if Ultra Sun or Ultra Moon already runs in Azahar.
 1. In Azahar, choose **File → Install CIA...** and pick the file of your game.
 2. If you have update 1.2, install it the same way. The counter also works without an update.
 3. If Azahar says that the file is encrypted, it cannot use it. The message links to an explanation by the Azahar team.
-4. Start the game once and check that it runs. The main menu of the game shows the version on the lower screen, for example "Ver. 1.2".
+4. Start the game once and check that it runs. With update 1.2, the main menu of the game shows "Ver. 1.2" on the lower screen, with version 1.0 nothing.
 
 ### Copy the plugin
 
@@ -455,7 +455,7 @@ Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), g
 
 Das brauchst du immer, egal ob 3DS oder Emulator:
 
-1. **Pokémon Ultrasonne oder Ultramond, Version 1.0 (ohne Update) oder Update 1.2.** Das Spiel zeigt seine Version im Hauptmenü auf dem unteren Bildschirm, zum Beispiel „Ver. 1.2“. Update 1.1 ist ungetestet.
+1. **Pokémon Ultrasonne oder Ultramond, Version 1.0 (ohne Update) oder Update 1.2.** Mit Update 1.2 steht im Hauptmenü des Spiels auf dem unteren Bildschirm oben rechts „Ver. 1.2“. Steht dort nichts, hast du Version 1.0. Update 1.1 ist ungetestet.
 2. **Das Plugin:** Lade [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) herunter.
 
 Auf dem 3DS brauchst du außerdem ein gemoddetes Gerät, wie du das prüfst, steht in Schritt 2.
@@ -511,7 +511,7 @@ Läuft Ultrasonne oder Ultramond schon in Azahar, überspringst du das.
 1. Wähle in Azahar **Datei → CIA installieren...** und dann die Datei deines Spiels.
 2. Hast du das Update 1.2, installierst du es genauso. Der Zähler läuft auch ohne Update.
 3. Meldet Azahar, dass die Datei verschlüsselt ist, kann es sie nicht benutzen. In der Meldung steht ein Link mit einer Erklärung der Azahar-Entwickler.
-4. Starte das Spiel einmal und schau, ob es läuft. Im Hauptmenü des Spiels steht auf dem unteren Bildschirm die Version, zum Beispiel „Ver. 1.2“.
+4. Starte das Spiel einmal und schau, ob es läuft. Mit Update 1.2 steht im Hauptmenü des Spiels auf dem unteren Bildschirm „Ver. 1.2“, bei Version 1.0 nichts.
 
 ### Plugin kopieren
 
