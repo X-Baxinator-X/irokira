@@ -21,7 +21,7 @@ Scripts to drive a portable [Azahar](https://azahar-emu.org/) without mouse or k
 | `walk.py LOG` | walks left and right until Irokira logs a battle |
 | `always_shiny.py [off]` | Ultra Sun 1.2 only: every new wild Pokémon is shiny, to test the shiny hook |
 | `montage.py OUT A B ...` | puts screenshots next to each other |
-| `record.py OUT.irk SECONDS` | records the battle slots for `test_replay.cpp`. Name the file after the expected result, e.g. `wild-1_trainer-0_grass.irk`. It contains your trainer ID |
+| `record.py OUT.irk SECONDS` | records the battle slots for `test_replay.cpp`. Name the file after the expected result, e.g. `wild-1_trainer-0_grass.irk`. It contains the trainer ID and name of the save |
 
 Screenshots land in `tools/azahar/shots/` (not in git).
 
