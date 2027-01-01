@@ -4,7 +4,9 @@
 # Usage: tools/setup-ctrpf.sh [work folder]   (DESTDIR=... installs below another root, for trying it out)
 set -euo pipefail
 CTRPF_COMMIT=df021d0e7d61e3bb7952d79b945c33d386cff162  # develop branch, tested with Irokira 1.4
-TOOL_COMMIT=1658a07d1f9ae86ab35215cf37e8a132a7c523fd   # 3gxtool 1.3
+# 3gxtool 1.3. Later commits write the format 3GX$0003, which the plugin loader of
+# Nexus3DS and older Luma3DS refuse ("Outdated plugin loader")
+TOOL_COMMIT=57e3160
 : "${DEVKITPRO:?set DEVKITPRO}"
 DESTDIR=${DESTDIR:-}
 work=${1:-$(mktemp -d)}
