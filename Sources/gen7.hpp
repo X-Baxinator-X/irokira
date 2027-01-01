@@ -35,3 +35,52 @@
         return Process::Read32(ADDR_BATTLE, state) && state == 0x40001
             && Process::Read8(ADDR_BATTLE + 0x28, sub) && sub == 3;
     }
+
+    // Addresses in the game code, one table per game version. Every hook still checks its
+    // instructions before it is set, so a wrong table only switches a feature off.
+    struct CodeAddresses
+    {
+        u32 isRare;
+        u32 waitVblank;
+        u32 flickerSun;
+        u32 moonWaitShift;
+        u32 udsInit;
+        u32 udsState;
+        u32 udsWifiOff;
+        u32 padList;
+        u32 padLatest;
+        u32 aptJump;
+        u32 aptJumpCmd;
+    };
+
+    // Update 1.2
+    static const CodeAddresses CODE_12 = {
+        0x3239F4, // isRare: CoreParam::IsRare, asked before the sparkle animation
+        0x54A544, // waitVblank: wait routine of the game (waits forever while loading)
+        0x402D38, // flickerSun: frame function in Ultra Sun, Ultra Moon has it 4 bytes later
+        0, // moonWaitShift: Ultra Moon: wait routine this much later
+        0x260F68, // udsInit: radio for nearby players: init
+        0x261020, // udsState: radio state pointer
+        0x261028, // udsWifiOff: radio: answer "Wi-Fi off"
+        0x17A108, // padList: buttons: list of the last inputs
+        0x179FD8, // padLatest: buttons: current state
+        0x27DE90, // aptJump: APT DoApplicationJump (soft reset)
+        0x27DEEC, // aptJumpCmd: its command word
+    };
+
+    // Version 1.0, found by comparing the code of 1.0 and 1.2
+    static const CodeAddresses CODE_10 = {
+        0x3232D0, // isRare: CoreParam::IsRare, asked before the sparkle animation
+        0x548854, // waitVblank: wait routine of the game (waits forever while loading)
+        0x401710, // flickerSun: frame function in Ultra Sun, Ultra Moon has it 4 bytes later
+        8, // moonWaitShift: Ultra Moon: wait routine this much later
+        0x260E48, // udsInit: radio for nearby players: init
+        0x260F00, // udsState: radio state pointer
+        0x260F08, // udsWifiOff: radio: answer "Wi-Fi off"
+        0x179FE8, // padList: buttons: list of the last inputs
+        0x179EB8, // padLatest: buttons: current state
+        0x27DD70, // aptJump: APT DoApplicationJump (soft reset)
+        0x27DDCC, // aptJumpCmd: its command word
+    };
+
+    static CodeAddresses g_code = CODE_12;
