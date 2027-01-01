@@ -1,4 +1,4 @@
-// Irokira, shiny counter for Pokemon Ultra Sun / Ultra Moon (update 1.2)
+// Irokira, shiny counter for Pokemon Ultra Sun / Ultra Moon (1.0 and update 1.2)
 // Counts wild encounters automatically, shows the shiny odds and the SOS chain.
 // Not a cheat: Pokemon and save data are only read. What it changes in the game:
 // waiting for the screen refresh (FixFlicker), hiding the shortcuts (HookPad),
@@ -379,11 +379,18 @@ namespace CTRPluginFramework
     }
 
     // Strings that are only there with update 1.2 (from PokeReader)
-    static bool HasUpdate(void)
+    // 12 = update 1.2, 10 = no update, 0 = unknown. The same key sits 0x1518 bytes
+    // earlier in 1.0 (found by comparing both versions of Ultra Sun in Azahar)
+    static int GameVersion(void)
     {
-        const u32 sun = 0x3E5884, moon = 0x3E5888;
-        return Process::CheckAddress(moon + 15, MEMPERM_READ)
-            && (memcmp((const void *)sun, "fnCAH3KrGIl9dgSd", 16) == 0 || memcmp((const void *)moon, "b3Gq6LF6EqE1bvKy", 16) == 0);
+        for (u32 shift : {0u, 0x1518u})
+        {
+            const u32 sun = 0x3E5884 - shift, moon = 0x3E5888 - shift;
+            if (Process::CheckAddress(moon + 15, MEMPERM_READ)
+                && (memcmp((const void *)sun, "fnCAH3KrGIl9dgSd", 16) == 0 || memcmp((const void *)moon, "b3Gq6LF6EqE1bvKy", 16) == 0))
+                return shift ? 10 : 12;
+        }
+        return 0;
     }
 
     static bool InBattle(void)
@@ -397,7 +404,7 @@ namespace CTRPluginFramework
     // CoreParam::IsRare. The battle asks it in three places. Two of them decide whether the
     // sparkle animation starts and are recognized by the code after the call, because the
     // battle module is loaded to a different address every time. Addresses: update 1.2
-    static const u32 IS_RARE = 0x3239F4;
+    static u32 IS_RARE = 0x3239F4;
     static Hook g_rareHook;
     static volatile bool g_sparkle = false;
 
@@ -655,7 +662,7 @@ namespace CTRPluginFramework
         std::vector<std::string> lines;
 
         if (!g_rightVersion)
-            lines.push_back(T("Irokira: Update 1.2 des Spiels fehlt", "Irokira: update 1.2 of the game is missing"));
+            lines.push_back(T("Irokira: Spielversion unbekannt (1.0 oder 1.2 nötig)", "Irokira: unknown game version (needs 1.0 or 1.2)"));
         else if (!g_memOk)
             lines.push_back(T("Irokira: Speicher nicht lesbar", "Irokira: memory not readable"));
         else if (g_saveLocked)
@@ -725,7 +732,7 @@ namespace CTRPluginFramework
     // At the start the game claims the radio for nearby players, then the 3DS
     // refuses Wi-Fi (003-4199). While OBS is on, the game therefore gets the answer
     // it would also get with Wi-Fi turned off. Addresses: update 1.2
-    static const u32 UDS_INIT = 0x260F68, UDS_STATE = 0x261020, UDS_WIFI_OFF = 0x261028;
+    static u32 UDS_INIT = 0x260F68, UDS_STATE = 0x261020, UDS_WIFI_OFF = 0x261028;
     static Hook g_udsHook;
     static bool g_udsHooked = false;
 
@@ -749,7 +756,7 @@ namespace CTRPluginFramework
     // With R, Start stays visible: L + R + Start is the soft reset.
     // After a plugin window this applies to all buttons, otherwise the game would
     // also get the A that confirmed something there
-    static const u32 PAD_LIST = 0x17A108, PAD_LATEST = 0x179FD8;
+    static u32 PAD_LIST = 0x17A108, PAD_LATEST = 0x179FD8;
     static Hook g_padListHook, g_padLatestHook;
 
     static volatile bool g_swallowList = false, g_swallowLatest = false;
@@ -819,7 +826,7 @@ namespace CTRPluginFramework
     // before. Azahar only performs the reset after all cores had their turn: core 0
     // triggers it, the thread on core 1 sees the reply in the command buffer and
     // exits the game within the same round.
-    static const u32 APT_JUMP = 0x27DE90, APT_JUMP_CMD = 0x27DEEC;
+    static u32 APT_JUMP = 0x27DE90, APT_JUMP_CMD = 0x27DEEC;
     static Hook g_jumpHook;
     static Handle g_jumpEvent;
     static volatile u32 *volatile g_jumpReply = nullptr;
@@ -1361,7 +1368,7 @@ namespace CTRPluginFramework
     // While loading, the game does not wait for the screen refresh and draws into the
     // visible image, which makes the counter flash. So wait here instead, but 34 ms at
     // most: no refresh comes any more during a soft reset. Found in PokeReader
-    static const u32 WAIT_VBLANK = 0x54A544; // wait routine of the game, waits forever
+    static u32 WAIT_VBLANK = 0x54A544, FLICKER_SUN = 0x402D38, MOON_WAIT_SHIFT = 0; // wait routine of the game, waits forever
     static Hook g_frameHook;
 
     static u32 OnGameFrame(u32 self)
@@ -1380,8 +1387,11 @@ namespace CTRPluginFramework
 
     static void FixFlicker(void)
     {
-        for (u32 at : {0x402D38, 0x402D3C}) // Ultra Sun, Ultra Moon
+        for (u32 moon : {0, 1}) // Ultra Sun, Ultra Moon
         {
+            const u32 at = FLICKER_SUN + moon * 4;
+            if (moon)
+                WAIT_VBLANK += MOON_WAIT_SHIFT;
             const u32 *code = (const u32 *)at;
             if (code[0] != 0xE92D5FF0 || code[2] != 0xE3A09000 || code[3] != 0xE5D00046
                 || *(u32 *)WAIT_VBLANK != 0xE92D41F0)
@@ -1393,13 +1403,25 @@ namespace CTRPluginFramework
         Log("flicker fix: code not found");
     }
 
+    // Addresses in the game without update, found by comparing the code of 1.0 and 1.2.
+    // Every hook still checks its instructions before it is set.
+    static void UseCodeOf10(void)
+    {
+        for (u32 *at : {&UDS_INIT, &UDS_STATE, &UDS_WIFI_OFF, &PAD_LIST, &PAD_LATEST, &APT_JUMP, &APT_JUMP_CMD})
+            *at -= 0x120;
+        IS_RARE = 0x3232D0;
+        WAIT_VBLANK = 0x548854;
+        FLICKER_SUN = 0x401710;
+        MOON_WAIT_SHIFT = 8; // in Ultra Moon 1.0 the wait routine sits 8 bytes later
+    }
+
     int main(void)
     {
         Log("main started", true);
         ui::g_english = System::GetSystemLanguage() != LanguageId::German;
         Load();
         Log(Utils::Format("loaded: %d hunts", (int)g_hunts.size()));
-        PluginMenu *menu = new PluginMenu("Irokira", 1, 4, 1,
+        PluginMenu *menu = new PluginMenu("Irokira", 1, 4, 2,
             T("Zählt Begegnungen für Shiny-Jagden in Ultrasonne/Ultramond.", "Counts encounters for shiny hunts in Ultra Sun/Ultra Moon."));
         menu->SynchronizeWithFrame(true);
         menu->ShowWelcomeMessage(false);
@@ -1407,8 +1429,11 @@ namespace CTRPluginFramework
         g_memOk = Process::CheckAddress(ADDR_WILD, MEMPERM_READ)
                && Process::CheckAddress(ADDR_SOS_HELPER + pk7::STORED_SIZE - 1, MEMPERM_READ);
 
-        g_rightVersion = HasUpdate();
-        Log(g_rightVersion ? "update 1.2 found" : "update 1.2 missing");
+        const int version = GameVersion();
+        g_rightVersion = version != 0;
+        if (version == 10)
+            UseCodeOf10();
+        Log(version == 12 ? "update 1.2 found" : version == 10 ? "version 1.0 found" : "unknown game version");
         Log(g_memOk ? "memory readable" : "memory not readable (yet)");
         FixFlicker();
         HookUds();

@@ -20,9 +20,9 @@
 
 The name combines the Japanese words *iro* (color) and *kira* (sparkle), just like a shiny.
 
-3DS plugin (`.3gx`) for Pokémon Ultra Sun and Ultra Moon (update 1.2). It counts wild encounters and SOS calls automatically, eggs by hand. Not a cheat: it only watches and never changes your Pokémon or your save.
+3DS plugin (`.3gx`) for Pokémon Ultra Sun and Ultra Moon (version 1.0 or update 1.2). It counts wild encounters and SOS calls automatically, eggs by hand. Not a cheat: it only watches and never changes your Pokémon or your save.
 
-**Status:** Version 1.4.0 was tested with Ultra Sun on a real 3DS (Nexus3DS) and in the Azahar emulator. The fixes in 1.4.1, long SOS chains and the shiny animation were only tested in the emulator. Ultra Moon is untested.
+**Status:** Ultra Sun and Ultra Moon with update 1.2 were tested on a real 3DS (Nexus3DS) and in the Azahar emulator. Version 1.0 of both games, long SOS chains and the shiny animation were only tested in the emulator.
 
 ## Contents
 
@@ -50,7 +50,7 @@ The name combines the Japanese words *iro* (color) and *kira* (sparkle), just li
 
 You always need this, on the 3DS as well as in the emulator:
 
-1. **Pokémon Ultra Sun or Ultra Moon with update 1.2.** The counter does not work with other versions. Ultra Moon is still untested.
+1. **Pokémon Ultra Sun or Ultra Moon, version 1.0 (no update) or update 1.2.** Update 1.1 is untested.
 2. **The plugin:** Download [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx).
 3. **Note the folder for your game.** This is where the plugin goes in the next step:
 
@@ -96,10 +96,10 @@ This part is complete on its own, you don't need to read the 3DS part. Azahar is
 
 ### Install the game and the update
 
-Skip this if Ultra Sun or Ultra Moon with update 1.2 already runs in Azahar.
+Skip this if Ultra Sun or Ultra Moon already runs in Azahar.
 
 1. In Azahar, choose **File → Install CIA...** and pick the file of your game.
-2. Do the same with the file of update 1.2. Without the update the counter does not work.
+2. If you have update 1.2, install it the same way. The counter also works without an update.
 3. If Azahar says that the file is encrypted, it cannot use it. The message links to an explanation by the Azahar team.
 4. Start the game once and check that it runs. The main menu of the game shows "Ver. 1.2" on the lower screen.
 
@@ -330,9 +330,9 @@ Once everything is set up, only this is left:
 | Problem | Solution |
 |---|---|
 | Nothing happens when the game starts | Is the plugin loader on? Is the file in the right folder? Is it the only `.3gx` there? |
-| "update 1.2 of the game is missing" | Install update 1.2 of the game, the counter does not work without it |
+| "unknown game version" | The counter needs version 1.0 (no update) or update 1.2. With update 1.1, install update 1.2 |
 | The number is not visible | Load your save first, then press **L + Down** |
-| Nothing is counted | Does it say "Paused"? Press **L + Up**. For soft resets only the target counts, check it under "Choose target Pokémon". Is update 1.2 installed? |
+| Nothing is counted | Does it say "Paused"? Press **L + Up**. For soft resets only the target counts, check it under "Choose target Pokémon". |
 | "saving failed" | Switch the console off and check the lock switch on the SD card and the free space. Until then, new counts are lost when the game ends |
 | One Pokémon too many or too few | **L + Left** or **L + Right** |
 | "cannot read hunts.txt" | Restart the game. If it stays that way, check the SD card. The plugin does not overwrite the file in this state |
@@ -412,9 +412,9 @@ Irokira ist ein englisches Projekt mit deutscher Unterstützung: Plugin, OBS-Dat
 
 Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), genau wie bei einem Shiny.
 
-3DS-Plugin (`.3gx`) für Pokémon Ultrasonne und Ultramond (Update 1.2). Es zählt wilde Begegnungen und SOS-Rufe automatisch, Eier von Hand. Kein Cheat: Es liest nur mit und ändert weder deine Pokémon noch deinen Spielstand.
+3DS-Plugin (`.3gx`) für Pokémon Ultrasonne und Ultramond (Version 1.0 oder Update 1.2). Es zählt wilde Begegnungen und SOS-Rufe automatisch, Eier von Hand. Kein Cheat: Es liest nur mit und ändert weder deine Pokémon noch deinen Spielstand.
 
-**Stand:** Version 1.4.0 wurde mit Ultrasonne auf einem echten 3DS (Nexus3DS) und im Emulator Azahar getestet. Die Korrekturen in 1.4.1, lange SOS-Ketten und die Shiny-Animation wurden nur im Emulator getestet. Ultramond ist ungetestet.
+**Stand:** Ultrasonne und Ultramond mit Update 1.2 wurden auf einem echten 3DS (Nexus3DS) und im Emulator Azahar getestet. Version 1.0 beider Spiele, lange SOS-Ketten und die Shiny-Animation wurden nur im Emulator getestet.
 
 ## Inhalt
 
@@ -442,7 +442,7 @@ Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), g
 
 Das brauchst du immer, egal ob 3DS oder Emulator:
 
-1. **Pokémon Ultrasonne oder Ultramond mit Update 1.2.** Mit einer anderen Version funktioniert der Zähler nicht. Ultramond ist noch ungetestet.
+1. **Pokémon Ultrasonne oder Ultramond, Version 1.0 (ohne Update) oder Update 1.2.** Update 1.1 ist ungetestet.
 2. **Das Plugin:** Lade [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) herunter.
 3. **Merk dir den Ordner für dein Spiel.** Dorthin kommt das Plugin gleich:
 
@@ -488,10 +488,10 @@ Dieser Teil ist für sich allein vollständig, den 3DS-Teil musst du dafür nich
 
 ### Spiel und Update installieren
 
-Läuft Ultrasonne oder Ultramond mit Update 1.2 schon in Azahar, überspringst du das.
+Läuft Ultrasonne oder Ultramond schon in Azahar, überspringst du das.
 
 1. Wähle in Azahar **Datei → CIA installieren...** und dann die Datei deines Spiels.
-2. Mach dasselbe mit der Datei des Updates 1.2. Ohne das Update funktioniert der Zähler nicht.
+2. Hast du das Update 1.2, installierst du es genauso. Der Zähler läuft auch ohne Update.
 3. Meldet Azahar, dass die Datei verschlüsselt ist, kann es sie nicht benutzen. In der Meldung steht ein Link mit einer Erklärung der Azahar-Entwickler.
 4. Starte das Spiel einmal und schau, ob es läuft. Im Hauptmenü des Spiels steht auf dem unteren Bildschirm „Ver. 1.2“.
 
@@ -728,9 +728,9 @@ Ist alles eingerichtet, bleibt nur noch das:
 | Problem | Lösung |
 |---|---|
 | Beim Spielstart passiert nichts | Plugin-Loader an? Datei im richtigen Ordner? Nur eine `.3gx` darin? |
-| „Update 1.2 des Spiels fehlt“ | Installiere das Update 1.2 des Spiels, ohne das zählt das Plugin nicht |
+| „Spielversion unbekannt“ | Der Zähler braucht Version 1.0 (ohne Update) oder Update 1.2. Mit Update 1.1 installiere das Update 1.2 |
 | Die Zahl ist nicht zu sehen | Erst den Spielstand laden, dann **L + Runter** drücken |
-| Es wird nichts gezählt | Steht „Pause“ da? **L + Hoch** drücken. Beim Soft-Reset zählt nur das Ziel, prüfe es unter „Ziel-Pokémon wählen“. Update 1.2 installiert? |
+| Es wird nichts gezählt | Steht „Pause“ da? **L + Hoch** drücken. Beim Soft-Reset zählt nur das Ziel, prüfe es unter „Ziel-Pokémon wählen“. |
 | „Speichern fehlgeschlagen“ | Schalte das Gerät aus und prüfe den Sperrschieber der SD-Karte und den freien Platz. Bis dahin gehen neue Zählungen beim Beenden des Spiels verloren |
 | Ein Pokémon zu viel oder zu wenig | **L + Links** oder **L + Rechts** |
 | „hunts.txt nicht lesbar“ | Spiel neu starten. Bleibt es so, prüfe die SD-Karte. Das Plugin überschreibt die Datei in diesem Zustand nicht |
