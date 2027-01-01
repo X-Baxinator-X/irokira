@@ -262,7 +262,7 @@ The plugin sends its numbers to a small program on your PC, the receiver. The re
 | Part | Where | What you do there |
 |---|---|---|
 | **A** | on the PC | start the receiver `receiver.py` |
-| **B** | in the game, on the 3DS or in the emulator | enter the PC address and turn on sending |
+| **B** | in the game, on the 3DS or in the emulator | turn on sending |
 | **C** | in OBS, on the PC | choose which numbers you want to show and how they look |
 
 You do nothing in OBS for parts A and B, and nothing in the game for part C. The game video itself is not transferred, only the numbers.
@@ -273,22 +273,22 @@ You do nothing in OBS for parts A and B, and nothing in the game for part C. The
 2. Create a new folder where you can easily find it, for example `Documents\Irokira`. Download [`receiver.py`](../../releases/latest/download/receiver.py) and put it in there. **The text files for OBS will appear in this folder later.**
 3. Double-click it to start. A window with text opens. If the file opens in an editor instead, or Windows asks which app to use, right-click it and choose **Open with → Python**. On Linux and macOS: `python3 receiver.py`.
 4. If the Windows firewall asks, allow access for **private networks**.
-5. The window shows "Address for the plugin", for example `192.168.178.20`. You will need it in a moment. Keep the window open.
+5. Keep the window open. It also shows "Address for the plugin", for example `192.168.178.20`. You only need it if nothing arrives later.
 
 ### Part B: in the game, on the 3DS or in the emulator (once)
 
 You do all of this in the plugin menu while the game is running, not in OBS.
 
-![Entering the PC address, then "Send to OBS" with a check mark](docs/obs-en.png)
+![Entering the PC address (only if needed), then "Send to OBS" with a check mark](docs/obs-en.png)
 
-1. **3DS:** It must be on the same home network as the PC. **Emulator:** Use the address from part A as well, even if everything runs on one PC.
-2. Press **Select** and open **PC address for OBS**.
-3. The address has four numbers. Enter them one by one and tap **⏎** after each one. If a number is already correct, just tap **⏎**. `⌫` deletes.
-4. Select **Send to OBS** in the same menu and press **A**. A check mark appears.
-5. Close the menu with **B**. "OBS: active from the next game start" appears. Restart the game, for example with **L + R + Start**.
-6. After the restart, load your save. "OBS: sending" appears. This message only comes the first time, so it does not get in the way later.
+1. **3DS:** It must be on the same home network as the PC. **Emulator:** The receiver must run on the same PC.
+2. Press **Select**, select **Send to OBS** and press **A**. A check mark appears.
+3. Close the menu with **B**. "OBS: active from the next game start" appears. Restart the game, for example with **L + R + Start**.
+4. After the restart, load your save. "OBS: sending" appears. This message only comes the first time, so it does not get in the way later.
 
-You are done in the game now.
+You are done in the game now. You don't need to enter an address: the 3DS sends the numbers to every device in your home network, the emulator to its own PC, and the receiver picks them up.
+
+**Nothing arrives?** Some routers block this, for example on a guest Wi-Fi. Then enter the address from part A: **Select → PC address for OBS**, the four numbers one by one, **⏎** after each one. `0` as the first number switches back to automatic.
 
 ### Where are the text files?
 
@@ -358,9 +358,8 @@ Once everything is set up, only this is left:
 | "saving failed" | Switch the console off and check the lock switch on the SD card and the free space. Until then, new counts are lost when the game ends |
 | One Pokémon too many or too few | **L + Left** or **L + Right** |
 | "cannot read hunts.ini" | Restart the game. If it stays that way, check the SD card. The plugin does not overwrite the file in this state |
-| "OBS: enter the PC address in the menu first" | Step 6, [part B](#part-b-in-the-game-on-the-3ds-or-in-the-emulator-once) |
 | "OBS: active from the next game start" | Restart the game once |
-| "OBS: sending", but nothing arrives on the PC | Is the PC address still correct? Did you allow it in the firewall? |
+| "OBS: sending", but nothing arrives on the PC | Did you allow it in the firewall? If yes, enter the PC address by hand, see [part B](#part-b-in-the-game-on-the-3ds-or-in-the-emulator-once). If you entered one: is it still correct? |
 | I can't find the text files for OBS | They are in the folder `values` next to `receiver.py`, see [Where are the text files?](#where-are-the-text-files) |
 | "Port 5005 is in use" | The program is already running in another window |
 | The window of `receiver.py` closes right away | Python is missing or too old. Install it, see [part A](#part-a-on-the-pc-once) |

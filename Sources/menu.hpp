@@ -228,17 +228,27 @@
             memcpy(pc, g_pc, sizeof(pc));
         for (int i = 0; i < 4; i++)
         {
-            Keyboard kb(Utils::Format(T("PC-Adresse %u.%u.%u.%u\n\nZahl %d von 4 (zeigt das Programm am PC an):",
-                                        "PC address %u.%u.%u.%u\n\nNumber %d of 4 (shown by the program on the PC):"),
+            Keyboard kb(Utils::Format(T("PC-Adresse %u.%u.%u.%u\n\nZahl %d von 4 (zeigt das Programm am PC an).\nNur nötig, wenn automatisch nichts ankommt. 0 = automatisch.",
+                                        "PC address %u.%u.%u.%u\n\nNumber %d of 4 (shown by the program on the PC).\nOnly needed if nothing arrives automatically. 0 = automatic."),
                                       pc[0], pc[1], pc[2], pc[3], i + 1));
             kb.IsHexadecimal(false);
             if (kb.Open(pc[i], pc[i]) < 0)
                 return;
+            if (i == 0 && pc[0] == 0)
+                break;
         }
+        if (pc[0] == 0)
+            memset(pc, 0, sizeof(pc));
         memcpy(g_pc, pc, sizeof(g_pc));
         g_obsKnown = g_obsFailed = g_obsSent = false; // report again for a new address
+        if (g_sock >= 0) // the next send uses the new setting, a new socket looks up the broadcast address
+        {
+            close(g_sock);
+            g_sock = -1;
+        }
         Save();
-        OSD::Notify(Utils::Format("OBS: PC %u.%u.%u.%u", pc[0], pc[1], pc[2], pc[3]));
+        OSD::Notify(pc[0] ? Utils::Format("OBS: PC %u.%u.%u.%u", pc[0], pc[1], pc[2], pc[3])
+                          : std::string(T("OBS: automatisch (ganzes Heimnetz)", "OBS: automatic (whole home network)")));
     }
 
     static void SwitchLanguage(MenuEntry *entry)

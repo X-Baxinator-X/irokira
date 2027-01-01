@@ -13,6 +13,7 @@
     static MenuEntry *g_obs = nullptr;
     static bool g_socOn = false;
     static int  g_sock = -1;
+    static u32  g_bcast = 0;        // broadcast address of the home network, used without a PC address
     static bool g_acOn = false;
     static Handle g_acEvent = 0;
     static bool g_ndmOn = false;
@@ -123,6 +124,18 @@
             ACU_GetStatus(&status);
         if (tries == 0 || tries == 15 || g_sock >= 0)
             Log(Utils::Format("OBS: socket %d, errno %d, Wi-Fi status %u", g_sock, err, (unsigned)status));
+        if (g_sock >= 0 && !g_pc[0])
+        {
+            // No PC address. In the emulator the receiver runs on the same PC, and Azahar cannot
+            // broadcast (no SO_BROADCAST): send to this PC. On a 3DS: to every device in the home network
+            struct in_addr ip, mask, bcast;
+            if (System::IsCitra())
+                g_bcast = htonl(INADDR_LOOPBACK);
+            else
+                g_bcast = SOCU_GetIPInfo(&ip, &mask, &bcast) == 0 && bcast.s_addr ? bcast.s_addr : INADDR_BROADCAST;
+            const u8 *b = (const u8 *)&g_bcast;
+            Log(Utils::Format("OBS: automatic, sending to %u.%u.%u.%u", b[0], b[1], b[2], b[3]));
+        }
         if (g_sock >= 0 || !g_acOn)
             return;
 
@@ -174,12 +187,6 @@
         // only once a save is loaded, the game is busy enough at the start
         if (g_exit || !g_ingame || g_obsFailed)
             return;
-        if (!g_pc[0])
-        {
-            g_obsFailed = true;
-            OSD::Notify(T("OBS: erst im Menue die PC-Adresse eintragen", "OBS: enter the PC address in the menu first"), Color::Yellow);
-            return;
-        }
         if (!g_socOn)
         {
             if (UdsBusy())
@@ -221,7 +228,10 @@
         sockaddr_in to = {};
         to.sin_family = AF_INET;
         to.sin_port = htons(OBS_PORT);
-        memcpy(&to.sin_addr.s_addr, g_pc, sizeof(g_pc));
+        if (g_pc[0])
+            memcpy(&to.sin_addr.s_addr, g_pc, sizeof(g_pc));
+        else
+            to.sin_addr.s_addr = g_bcast;
         int r = sendto(g_sock, msg.data(), msg.size(), 0, (sockaddr *)&to, sizeof(to));
         if (!g_obsSent && (r >= 0 || g_obsFrame == 1))
         {

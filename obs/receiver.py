@@ -73,7 +73,7 @@ def main():
               f"Port {port} ist belegt, das Programm läuft wohl schon. [Enter]")
         return
     s.settimeout(1)  # otherwise Windows does not react to Ctrl+C
-    print("Address for the plugin / Adresse für das Plugin:", own_address())
+    print("Address for the plugin, only if nothing arrives / Adresse für das Plugin, nur falls nichts ankommt:", own_address())
     print("Files for OBS / Dateien für OBS:", HERE)
     print("Keep this window open. Waiting for the 3DS ... / Fenster offen lassen. Warte auf den 3DS ...", flush=True)
     old = {}
