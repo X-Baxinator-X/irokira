@@ -1,11 +1,10 @@
-// hunts.txt and finds.txt on the SD card. Part of main.cpp, included inside namespace CTRPluginFramework.
+// hunts.ini and finds.txt on the SD card. Part of main.cpp, included inside namespace CTRPluginFramework.
 
     // ---------------------------------------------------------------
-    // Save / load (text file, one hunt per line)
-    // active=<n>
-    // Hunts: see ToLine in hunt.hpp
+    // Save / load: hunts.ini
+    // format=2, then the settings (active=<n> ...), then one [hunt] block per hunt
+    // (see ToBlock in hunt.hpp). "end" in the last line shows that the file is complete
     // ---------------------------------------------------------------
-    // "end" in the last line shows that the file was written completely
     static bool WriteHunts(const char *path)
     {
         File f;
@@ -13,8 +12,9 @@
             return false;
 
         char line[160];
+        bool ok = f.WriteLine("format=2") == 0;
         snprintf(line, sizeof(line), "active=%d", g_active);
-        bool ok = f.WriteLine(line) == 0;
+        ok &= f.WriteLine(line) == 0;
         snprintf(line, sizeof(line), "display=%d", g_overlayMode);
         ok &= f.WriteLine(line) == 0;
         snprintf(line, sizeof(line), "corner=%d", g_corner);
@@ -25,7 +25,10 @@
         snprintf(line, sizeof(line), "pc=%u.%u.%u.%u", g_pc[0], g_pc[1], g_pc[2], g_pc[3]);
         ok &= f.WriteLine(line) == 0;
         for (const Hunt &h : g_hunts)
-            ok &= f.WriteLine(ToLine(h)) == 0;
+        {
+            const std::string block = ToBlock(h);
+            ok &= f.Write(block.data(), block.size()) == 0;
+        }
         ok &= f.WriteLine("end") == 0;
         ok &= f.Flush() == 0;
         f.Close();
@@ -83,22 +86,36 @@
         return text.size() >= 4 && text.compare(text.size() - 4, 4, "end\n") == 0;
     }
 
+    // The file, or its copy if the file is incomplete
+    static std::string ReadSave(const char *file, const char *tmp)
+    {
+        std::string text = ReadText(file);
+        if (!IsComplete(text))
+        {
+            std::string copy = ReadText(tmp);
+            if (IsComplete(copy) || text.empty())
+                text = copy;
+        }
+        return text;
+    }
+
     static void Load(void)
     {
         g_hunts.clear();
         g_active = -1;
 
-        std::string text = ReadText(SAVE_FILE);
-        if (!IsComplete(text))
-        {
-            std::string copy = ReadText(SAVE_TMP);
-            if (IsComplete(copy) || text.empty())
-                text = copy;
-        }
+        // Without hunts.ini, take over hunts.txt of version 1.4 once. It stays as it is,
+        // so going back to 1.4 still finds its hunts
+        std::string text = ReadSave(SAVE_FILE, SAVE_TMP);
+        const bool takeOver = text.empty() && File::Exists(SAVE_FILE) != 1 && File::Exists(SAVE_TMP) != 1;
+        if (takeOver)
+            text = ReadSave(OLD_FILE, OLD_TMP);
 
-        g_saveLocked = text.empty() && File::Exists(SAVE_FILE) == 1;
+        g_saveLocked = text.empty() && (File::Exists(SAVE_FILE) == 1 || (takeOver && File::Exists(OLD_FILE) == 1));
         if (g_saveLocked)
-            Log("cannot read hunts.txt, will not overwrite it");
+            Log("cannot read hunts.ini / hunts.txt, will not overwrite it");
+
+        bool inHunt = false;
 
         size_t pos = 0;
         while (pos < text.size())
@@ -110,9 +127,20 @@
             pos = end + 1;
             if (!line.empty() && line.back() == '\r')
                 line.pop_back();
-            if (line.empty())
+            if (line.empty() || line == "end")
                 continue;
 
+            if (line == "[hunt]")
+            {
+                g_hunts.push_back(Hunt());
+                inHunt = true;
+                continue;
+            }
+            if (inHunt)
+            {
+                SetKey(g_hunts.back(), line);
+                continue;
+            }
             if (line.compare(0, 7, "active=") == 0)
             {
                 g_active = atoi(line.c_str() + 7);
@@ -148,9 +176,16 @@
             }
 
             Hunt h;
-            if (FromLine(line, h, 808))
+            if (line.find('\t') != std::string::npos && FromLine(line, h, 808)) // old format
                 g_hunts.push_back(h);
         }
+        for (Hunt &h : g_hunts)
+            Check(h, 808);
         if (g_active >= (int)g_hunts.size())
             g_active = g_hunts.empty() ? -1 : 0;
+        if (takeOver && !text.empty())
+        {
+            Log(Utils::Format("took over %d hunts from hunts.txt", (int)g_hunts.size()));
+            Save();
+        }
     }

@@ -361,7 +361,7 @@ Ist alles eingerichtet, bleibt nur noch das:
 | Es wird nichts gezählt | Steht „Pause“ da? **L + Hoch** drücken. Beim Soft-Reset zählt nur das Ziel, prüfe es unter „Ziel-Pokémon wählen“. |
 | „Speichern fehlgeschlagen“ | Schalte das Gerät aus und prüfe den Sperrschieber der SD-Karte und den freien Platz. Bis dahin gehen neue Zählungen beim Beenden des Spiels verloren |
 | Ein Pokémon zu viel oder zu wenig | **L + Links** oder **L + Rechts** |
-| „hunts.txt nicht lesbar“ | Spiel neu starten. Bleibt es so, prüfe die SD-Karte. Das Plugin überschreibt die Datei in diesem Zustand nicht |
+| „hunts.ini nicht lesbar“ | Spiel neu starten. Bleibt es so, prüfe die SD-Karte. Das Plugin überschreibt die Datei in diesem Zustand nicht |
 | „OBS: erst im Menue die PC-Adresse eintragen“ | Schritt 6, [Teil B](#teil-b-im-spiel-auf-dem-3ds-oder-im-emulator-einmalig) |
 | „OBS: ab dem naechsten Spielstart aktiv“ | Spiel einmal neu starten |
 | „OBS: sendet“, aber am PC kommt nichts an | Stimmt die PC-Adresse noch? Firewall erlaubt? |

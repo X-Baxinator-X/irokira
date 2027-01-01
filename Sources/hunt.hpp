@@ -19,6 +19,9 @@ namespace hunt
         TYPE_COUNT
     };
 
+    // Names in hunts.ini, in the order of Type
+    static const char *const METHOD_NAMES[TYPE_COUNT] = {"wild", "sos", "reset", "masuda"};
+
     // Longer gaps between two encounters count as a break
     static const uint64_t MAX_GAP = 600;
 
@@ -38,6 +41,8 @@ namespace hunt
         uint32_t    seconds = 0;     // hunting time without breaks
         uint32_t    timed = 0;       // encounters during that time
         uint64_t    last = 0;        // time of the last encounter, 0 = do not measure
+        std::string game = "usum";   // the game this hunt belongs to
+        std::vector<std::string> extra; // lines of newer versions, written back unchanged
     };
 
     // USUM: 1 roll, Shiny Charm +2, Masuda +5, SOS chain 11-20 +4, 21-30 +8, from 31 +12
@@ -295,19 +300,76 @@ namespace hunt
         return 0;
     }
 
-    // One line in hunts.txt, fields separated by tabs:
-    // name count charm miss shinyAt shinySpecies type target hits phase phaseStart seconds timed last
-    inline std::string ToLine(const Hunt &h)
+    // Keeps values from a file in range, call once all fields are read
+    inline void Check(Hunt &h, uint16_t species)
     {
-        char b[200];
-        snprintf(b, sizeof(b), "\t%lu\t%d\t%.12f\t%lu\t%u\t%d\t%u\t%lu\t%lu\t%lu\t%lu\t%lu\t%llu",
-                 (unsigned long)h.count, h.charm ? 1 : 0, h.miss, (unsigned long)h.shinyAt,
-                 (unsigned)h.shinySpecies, h.type, (unsigned)h.target, (unsigned long)h.hits,
-                 (unsigned long)h.phase, (unsigned long)h.phaseStart, (unsigned long)h.seconds,
-                 (unsigned long)h.timed, (unsigned long long)h.last);
-        return h.name + b;
+        if (h.type < 0 || h.type >= TYPE_COUNT)
+            h.type = TYPE_WILD;
+        if (!(h.miss > 0.0 && h.miss <= 1.0))
+            h.miss = 1.0;
+        if (h.target >= species)
+            h.target = 0;
+        if (!h.phase)
+            h.phase = 1;
+        if (h.phaseStart > h.count)
+            h.phaseStart = 0;
     }
 
+    // One hunt in hunts.ini: "[hunt]", then one "key=value" per line
+    inline std::string ToBlock(const Hunt &h)
+    {
+        char b[400];
+        snprintf(b, sizeof(b),
+                 "game=%s\nmethod=%s\ncount=%lu\nhits=%lu\ntarget=%u\ncharm=%d\nmiss=%.12f\n"
+                 "shiny_at=%lu\nshiny_species=%u\nphase=%lu\nphase_start=%lu\nseconds=%lu\ntimed=%lu\nlast=%llu\n",
+                 h.game.c_str(), METHOD_NAMES[h.type >= 0 && h.type < TYPE_COUNT ? h.type : 0],
+                 (unsigned long)h.count, (unsigned long)h.hits, (unsigned)h.target, h.charm ? 1 : 0, h.miss,
+                 (unsigned long)h.shinyAt, (unsigned)h.shinySpecies, (unsigned long)h.phase,
+                 (unsigned long)h.phaseStart, (unsigned long)h.seconds, (unsigned long)h.timed,
+                 (unsigned long long)h.last);
+        std::string s = "[hunt]\nname=" + h.name + "\n" + b;
+        for (const std::string &line : h.extra)
+            s += line + "\n";
+        return s;
+    }
+
+    // One "key=value" line inside a [hunt] block. Unknown keys are kept in extra
+    inline void SetKey(Hunt &h, const std::string &line)
+    {
+        const size_t eq = line.find('=');
+        const std::string key = line.substr(0, eq), value = eq == std::string::npos ? "" : line.substr(eq + 1);
+        const uint32_t num = (uint32_t)strtoul(value.c_str(), nullptr, 10);
+        if (key == "name") h.name = value;
+        else if (key == "game") h.game = value;
+        else if (key == "method")
+        {
+            h.type = -1;
+            for (int t = 0; t < TYPE_COUNT; t++)
+                if (value == METHOD_NAMES[t])
+                    h.type = t;
+            if (h.type < 0) // a kind of hunt from a newer version: keep it, count like wild
+            {
+                h.type = TYPE_WILD;
+                h.extra.push_back("method_unknown=" + value);
+            }
+        }
+        else if (key == "count") h.count = num;
+        else if (key == "hits") h.hits = num;
+        else if (key == "target") h.target = (uint16_t)(num > 0xFFFF ? 0 : num);
+        else if (key == "charm") h.charm = value == "1";
+        else if (key == "miss") h.miss = strtod(value.c_str(), nullptr);
+        else if (key == "shiny_at") h.shinyAt = num;
+        else if (key == "shiny_species") h.shinySpecies = (uint16_t)num;
+        else if (key == "phase") h.phase = num;
+        else if (key == "phase_start") h.phaseStart = num;
+        else if (key == "seconds") h.seconds = num;
+        else if (key == "timed") h.timed = num;
+        else if (key == "last") h.last = strtoull(value.c_str(), nullptr, 10);
+        else if (!line.empty()) h.extra.push_back(line);
+    }
+
+    // Old format (hunts.txt up to version 1.4), one line per hunt, fields separated by tabs:
+    // name count charm miss shinyAt shinySpecies type target hits phase phaseStart seconds timed last
     inline bool FromLine(const std::string &line, Hunt &h, uint16_t species)
     {
         const std::vector<std::string> p = Split(line, '\t');
@@ -322,17 +384,14 @@ namespace hunt
         h.shinyAt = num(4);
         h.shinySpecies = (uint16_t)num(5);
         h.type = atoi(p[6].c_str());
-        if (h.type < 0 || h.type >= TYPE_COUNT)
-            h.type = TYPE_WILD;
-        if (!(h.miss > 0.0 && h.miss <= 1.0))
-            h.miss = 1.0;
-        h.target = num(7) < species ? (uint16_t)num(7) : 0;
+        h.target = (uint16_t)(num(7) > 0xFFFF ? 0 : num(7));
         h.hits = num(8);
-        h.phase = num(9) ? num(9) : 1;
-        h.phaseStart = num(10) <= h.count ? num(10) : 0;
+        h.phase = num(9);
+        h.phaseStart = num(10);
         h.seconds = num(11);
         h.timed = num(12);
         h.last = strtoull(p[13].c_str(), nullptr, 10);
+        Check(h, species);
         return true;
     }
 }

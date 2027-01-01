@@ -263,7 +263,7 @@
             "L + Rechts : +1 von Hand\n"
             "L + Links  : -1 von Hand\n\n"
             "Jedes Shiny beginnt eine neue Phase und kommt ins Archiv.\n"
-            "Gespeichert in /luma/plugins/Irokira/hunts.txt",
+            "Gespeichert in /luma/plugins/Irokira/hunts.ini",
             "Counts encounters automatically (wild, SOS, soft reset).\n"
             "Eggs (Masuda) and gift Pokémon: by hand with L + Right.\n\n"
             "L + Start : button panel\n"
@@ -272,5 +272,5 @@
             "L + Right : +1 by hand\n"
             "L + Left  : -1 by hand\n\n"
             "Every shiny starts a new phase and goes to the archive.\n"
-            "Saved in /luma/plugins/Irokira/hunts.txt"))();
+            "Saved in /luma/plugins/Irokira/hunts.ini"))();
     }

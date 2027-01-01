@@ -73,9 +73,30 @@ int main()
     h.name = "Flabébé rot";
     h.count = h.hits = h.phase = h.seconds = h.timed = h.shinyAt = 4294967295u;
     h.phaseStart = 7; h.target = 807; h.charm = true; h.type = TYPE_SOS; h.last = 4000000000000ull;
-    Hunt b;
-    assert(FromLine(ToLine(h), b, 808));
-    assert(ToLine(b) == ToLine(h) && b.name == h.name && b.last == h.last && b.target == 807);
+    auto load = [](const std::string &block) // what Load() does with one [hunt] block
+    {
+        Hunt r;
+        for (const std::string &line : Split(block, '\n'))
+            if (line != "[hunt]")
+                SetKey(r, line);
+        Check(r, 808);
+        return r;
+    };
+    Hunt b = load(ToBlock(h));
+    assert(ToBlock(b) == ToBlock(h) && b.name == h.name && b.last == h.last && b.target == 807 && b.type == TYPE_SOS);
+
+    // Lines of a newer version survive loading and saving, an unknown kind of hunt too
+    Hunt n = load("[hunt]\nname=a=b\nmethod=radar\nradar_chain=40\ncount=5\nphase_start=9\nphase=0\nmiss=7\ntarget=9999\n");
+    assert(n.name == "a=b" && n.type == TYPE_WILD && n.count == 5 && n.phaseStart == 0 && n.phase == 1);
+    assert(n.miss == 1.0 && n.target == 0 && n.game == "usum");
+    assert(ToBlock(n).find("\nradar_chain=40\n") != std::string::npos && ToBlock(n).find("\nmethod_unknown=radar\n") != std::string::npos);
+
+    // Taking over the old format: the same values as in hunts.txt
+    Hunt o;
+    assert(FromLine("pelipper\t6\t1\t0.999267756924\t0\t0\t1\t279\t1\t1\t0\t184\t4\t4007824338", o, 808));
+    Hunt o2 = load(ToBlock(o));
+    assert(o2.name == "pelipper" && o2.count == 6 && o2.charm && o2.type == TYPE_SOS && o2.target == 279 && o2.hits == 1);
+    assert(o2.seconds == 184 && o2.timed == 4 && o2.last == 4007824338ull && Near(o2.miss, 0.999267756924));
 
     // Big number: with a target, other Pokemon do not count there
     Hunt g;

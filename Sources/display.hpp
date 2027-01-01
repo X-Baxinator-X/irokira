@@ -134,7 +134,7 @@
         else if (!g_memOk)
             lines.push_back(T("Irokira: Speicher nicht lesbar", "Irokira: memory not readable"));
         else if (g_saveLocked)
-            lines.push_back(T("Irokira: hunts.txt nicht lesbar, Spiel neu starten", "Irokira: cannot read hunts.txt, restart the game"));
+            lines.push_back(T("Irokira: hunts.ini nicht lesbar, Spiel neu starten", "Irokira: cannot read hunts.ini, restart the game"));
         else if (!h)
             lines.push_back(T("Irokira: keine Jagd (L + Start)", "Irokira: no hunt (L + Start)"));
         else

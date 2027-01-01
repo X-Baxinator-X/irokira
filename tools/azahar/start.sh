@@ -27,5 +27,10 @@ mkdir -p "$sd/luma/plugins/$tid"
 cp "$plugin" "$sd/luma/plugins/$tid/Irokira.3gx"
 [ -f "$app" ] || { echo "game not installed: $app" >&2; exit 1; }
 command -v cygpath >/dev/null && app=$(cygpath -m "$app")
-("$bin" "$app" >/dev/null 2>&1 &)
+if command -v powershell >/dev/null && [ "${AZAHAR_SHOW:-}" != 1 ]; then
+    # minimized and without focus, AZAHAR_SHOW=1 shows the window
+    (powershell -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$here/background.ps1")" -Bin "$(cygpath -w "$bin")" -App "$app" >/dev/null 2>&1 &)
+else
+    ("$bin" "$app" >/dev/null 2>&1 &)
+fi
 echo "started $tid with $(basename "$plugin")"

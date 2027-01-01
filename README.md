@@ -355,7 +355,7 @@ Once everything is set up, only this is left:
 | Nothing is counted | Does it say "Paused"? Press **L + Up**. For soft resets only the target counts, check it under "Choose target Pokémon". |
 | "saving failed" | Switch the console off and check the lock switch on the SD card and the free space. Until then, new counts are lost when the game ends |
 | One Pokémon too many or too few | **L + Left** or **L + Right** |
-| "cannot read hunts.txt" | Restart the game. If it stays that way, check the SD card. The plugin does not overwrite the file in this state |
+| "cannot read hunts.ini" | Restart the game. If it stays that way, check the SD card. The plugin does not overwrite the file in this state |
 | "OBS: enter the PC address in the menu first" | Step 6, [part B](#part-b-in-the-game-on-the-3ds-or-in-the-emulator-once) |
 | "OBS: active from the next game start" | Restart the game once |
 | "OBS: sending", but nothing arrives on the PC | Is the PC address still correct? Did you allow it in the firewall? |

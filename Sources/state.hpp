@@ -17,8 +17,10 @@
     static bool g_obsKnown = false;  // has sent before, so no message on every start
 
     static const char *SAVE_DIR  = "/luma/plugins/Irokira";
-    static const char *SAVE_FILE = "/luma/plugins/Irokira/hunts.txt";
-    static const char *SAVE_TMP  = "/luma/plugins/Irokira/hunts.new";
+    static const char *SAVE_FILE = "/luma/plugins/Irokira/hunts.ini";
+    static const char *SAVE_TMP  = "/luma/plugins/Irokira/hunts.ini.new";
+    static const char *OLD_FILE  = "/luma/plugins/Irokira/hunts.txt"; // up to version 1.4, only read once
+    static const char *OLD_TMP   = "/luma/plugins/Irokira/hunts.new";
     static const char *FIND_FILE = "/luma/plugins/Irokira/finds.txt";
     static const char *LOG_FILE  = "/luma/plugins/Irokira/log.txt";
 
@@ -54,7 +56,7 @@
     static bool g_lastHit = true;   // was the last encounter the target? Needed for -1
     static bool g_memOk = false;
     static bool g_rightVersion = false; // game with update 1.2
-    static bool g_saveLocked = false; // hunts.txt could not be read, do not overwrite it
+    static bool g_saveLocked = false; // hunts.ini could not be read, do not overwrite it
     static bool g_charm = false;    // Shiny Charm in the bag
     static bool g_ingame = false;   // save loaded? No counter before that (it flickers while loading)
 
