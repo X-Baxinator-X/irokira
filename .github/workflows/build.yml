@@ -36,6 +36,10 @@ jobs:
       - name: Tests
         run: tools/test.sh
 
+      - name: Check the plugin format
+        # 3GX$0003 does not load on Nexus3DS and older Luma3DS
+        run: test "$(head -c 8 irokira-release.3gx)" = '3GX$0002'
+
       - name: Collect files
         run: |
           mkdir -p out
