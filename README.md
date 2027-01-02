@@ -17,9 +17,7 @@
   <b>English · <a href="README.de.md">Deutsch</a></b>
 </p>
 
-<p align="center">
-  <img src="docs/screenshot.png" alt="Counter in the game, button panel on the touch screen">
-</p>
+https://github.com/user-attachments/assets/15de970f-ab3a-433c-b43f-f88bc5823ff4
 
 **A shiny counter that counts by itself.** Irokira is a 3DS plugin (`.3gx`) for Pokémon Ultra Sun and Ultra Moon. It counts every wild encounter and SOS call for you and shows the count and your shiny odds right in the game. Not a cheat: it only watches and never changes your Pokémon or your save.
 

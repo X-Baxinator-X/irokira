@@ -17,9 +17,7 @@
   <b><a href="README.md">English</a> · Deutsch</b>
 </p>
 
-<p align="center">
-  <img src="docs/screenshot.png" alt="Zähler im Spiel, Tasten-Panel auf dem Touchscreen">
-</p>
+https://github.com/user-attachments/assets/15de970f-ab3a-433c-b43f-f88bc5823ff4
 
 **Ein Shiny-Zähler, der von selbst zählt.** Irokira ist ein 3DS-Plugin (`.3gx`) für Pokémon Ultrasonne und Ultramond. Es zählt jede wilde Begegnung und jeden SOS-Ruf für dich und zeigt Zählerstand und Shiny-Chance direkt im Spiel. Kein Cheat: Es liest nur mit und ändert weder deine Pokémon noch deinen Spielstand.
 
