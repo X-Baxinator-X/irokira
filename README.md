@@ -39,8 +39,9 @@
 |---|---|---|---|
 | Ultra Sun | update 1.2 | ✅ tested | ✅ tested |
 | Ultra Moon | update 1.2 | ✅ tested | ✅ tested |
-| Ultra Sun / Ultra Moon | 1.0 (no update) | not tested | ✅ tested |
-| Ultra Sun / Ultra Moon | update 1.1 | ❌ not supported, install update 1.2 | ❌ |
+| Ultra Sun / Ultra Moon | 1.0 (no update) | ➖ not tested yet | ✅ tested |
+
+Update 1.1 does not work. Install update 1.2.
 
 What is untested or not working yet: [Known limits](#8-known-limits-plans-and-how-to-help).
 

@@ -41,8 +41,9 @@ Irokira ist ein englisches Projekt mit deutscher Unterstützung: Plugin, OBS-Dat
 |---|---|---|---|
 | Ultrasonne | Update 1.2 | ✅ getestet | ✅ getestet |
 | Ultramond | Update 1.2 | ✅ getestet | ✅ getestet |
-| Ultrasonne / Ultramond | 1.0 (ohne Update) | nicht getestet | ✅ getestet |
-| Ultrasonne / Ultramond | Update 1.1 | ❌ nicht unterstützt, Update 1.2 installieren | ❌ |
+| Ultrasonne / Ultramond | 1.0 (ohne Update) | ➖ noch nicht getestet | ✅ getestet |
+
+Update 1.1 geht nicht. Installiere dann Update 1.2.
 
 Was noch ungetestet ist oder nicht geht: [Bekannte Grenzen](#8-bekannte-grenzen-pläne-und-mithelfen).
 
