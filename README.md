@@ -44,7 +44,21 @@ The name combines the Japanese words *iro* (color) and *kira* (sparkle), just li
 | Ultra Sun / Ultra Moon | 1.0 (no update) | not tested | ✅ tested |
 | Ultra Sun / Ultra Moon | update 1.1 | not supported, install update 1.2 | |
 
-The shiny animation was only tested in the emulator. SOS chains were tested in the game up to 11 helpers, longer chains only by automatic tests.
+**Known limits**
+
+- The shiny animation was only tested in the emulator.
+- SOS chains were tested in the game up to 11 helpers, longer chains only by automatic tests.
+- Not tested on consoles without "New" in the name (3DS, 3DS XL, 2DS).
+- Ordinary Pokémon in Ultra Wormholes show the normal odds, not their real, much higher ones.
+- While "Send to OBS" is on, the game cannot connect to other players.
+
+**Planned**
+
+- Counting eggs automatically
+- The right odds in Ultra Wormholes
+- More games: Sun and Moon, X and Y, Omega Ruby and Alpha Sapphire
+
+**You can help:** Report bugs with `log.txt` in an [issue](../../issues). Tests on a 3DS without "New" and reports from SOS chains longer than 11 helpers are especially welcome.
 
 **Quick start** (for a modded 3DS with Luma3DS 13+ or Nexus3DS)
 
@@ -344,6 +358,9 @@ You do all of this in the OBS program. The 3DS or the emulator just keeps runnin
 
 These are the files in the folder `values`:
 
+<details>
+<summary>Show all 13 files</summary>
+
 | File | Content | Example |
 |---|---|---|
 | `hunt-name.txt` | name of the hunt | Virizion |
@@ -359,6 +376,8 @@ These are the files in the folder `values`:
 | `pause-status.txt` | "Paused" or empty | |
 | `last-shiny-pokemon.txt` | last shiny of this hunt | Virizion |
 | `all-in-one-line.txt` | the essentials in one line | Virizion  405  1/1366 |
+
+</details>
 
 ### For every stream
 
@@ -417,6 +436,9 @@ If that doesn't help, look at `luma/plugins/Irokira/log.txt`. It shows how far t
 
 ## 8. Build
 
+<details>
+<summary>Show how to build it</summary>
+
 Every push is built and tested by [GitHub Actions](../../actions/workflows/build.yml). The finished `Irokira.3gx` of each run is listed there under "Artifacts", and releases use exactly that file after it passed the emulator test.
 
 To build it yourself you need [devkitPro](https://devkitpro.org/wiki/Getting_Started) with the package group `3ds-dev`, plus git, cmake, a C++ compiler for the PC and Python 3. Tested with devkitARM r68 and libctru 2.7.1.
@@ -437,6 +459,8 @@ To build it yourself you need [devkitPro](https://devkitpro.org/wiki/Getting_Sta
 
 3. Tests on the PC: `tools/test.sh`
 4. Tests in the Azahar emulator: see [tools/azahar](tools/azahar/README.md).
+
+</details>
 
 ## 9. Sources and license
 

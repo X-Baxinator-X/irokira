@@ -46,7 +46,21 @@ Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), g
 | Ultrasonne / Ultramond | 1.0 (ohne Update) | nicht getestet | ✅ getestet |
 | Ultrasonne / Ultramond | Update 1.1 | nicht unterstützt, Update 1.2 installieren | |
 
-Die Shiny-Animation wurde nur im Emulator getestet. SOS-Ketten wurden im Spiel bis 11 Helfer getestet, längere nur mit automatischen Tests.
+**Bekannte Grenzen**
+
+- Die Shiny-Animation wurde nur im Emulator getestet.
+- SOS-Ketten wurden im Spiel bis 11 Helfer getestet, längere nur mit automatischen Tests.
+- Nicht getestet auf Geräten ohne „New“ im Namen (3DS, 3DS XL, 2DS).
+- Gewöhnliche Pokémon in Ultrapforten zeigen die normale Chance, nicht ihre echte, viel höhere.
+- Solange „An OBS senden“ an ist, kann sich das Spiel nicht mit anderen Spielern verbinden.
+
+**Geplant**
+
+- Eier automatisch zählen
+- Die richtige Chance in Ultrapforten
+- Weitere Spiele: Sonne und Mond, X und Y, Omega Rubin und Alpha Saphir
+
+**Du kannst helfen:** Melde Fehler mit `log.txt` in einem [Issue](../../issues). Besonders willkommen sind Tests auf einem 3DS ohne „New“ und Berichte von SOS-Ketten über 11 Helfer.
 
 **Schnellstart** (für einen gemoddeten 3DS mit Luma3DS 13+ oder Nexus3DS)
 
@@ -352,6 +366,9 @@ Das machst du alles im Programm OBS. Der 3DS oder der Emulator läuft einfach we
 
 Diese Dateien liegen im Ordner `werte`:
 
+<details>
+<summary>Alle 13 Dateien zeigen</summary>
+
 | Datei | Inhalt | Beispiel |
 |---|---|---|
 | `jagd-name.txt` | Name der Jagd | Viridium |
@@ -367,6 +384,8 @@ Diese Dateien liegen im Ordner `werte`:
 | `pause-status.txt` | „Pause“ oder leer | |
 | `letztes-shiny-pokemon.txt` | letzter Fund dieser Jagd | Viridium |
 | `alles-in-einer-zeile.txt` | das Wichtigste in einer Zeile | Viridium  405  1/1366 |
+
+</details>
 
 ### Bei jedem Stream
 
@@ -426,6 +445,9 @@ Hilft das nicht, schau in `luma/plugins/Irokira/log.txt`. Dort steht auf Englisc
 
 ## 8. Bauen
 
+<details>
+<summary>Zeigen, wie man es baut</summary>
+
 Jeder Push wird von [GitHub Actions](../../actions/workflows/build.yml) gebaut und getestet. Die fertige `Irokira.3gx` jedes Laufs steht dort unter „Artifacts“, und Releases verwenden genau diese Datei, nachdem sie den Test im Emulator bestanden hat.
 
 Zum Selberbauen brauchst du [devkitPro](https://devkitpro.org/wiki/Getting_Started) mit der Paketgruppe `3ds-dev`, dazu git, cmake, einen C++-Compiler für den PC und Python 3. Getestet mit devkitARM r68 und libctru 2.7.1.
@@ -446,6 +468,8 @@ Zum Selberbauen brauchst du [devkitPro](https://devkitpro.org/wiki/Getting_Start
 
 3. Tests am PC: `tools/test.sh`
 4. Tests im Emulator Azahar: siehe [tools/azahar](tools/azahar/README.md) (englisch).
+
+</details>
 
 ## 9. Quellen und Lizenz
 
