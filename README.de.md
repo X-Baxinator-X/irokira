@@ -21,11 +21,9 @@
   <img src="docs/screenshot.png" alt="Zähler im Spiel, Tasten-Panel auf dem Touchscreen">
 </p>
 
+**Ein Shiny-Zähler, der von selbst zählt.** Irokira ist ein 3DS-Plugin (`.3gx`) für Pokémon Ultrasonne und Ultramond. Es zählt jede wilde Begegnung und jeden SOS-Ruf für dich und zeigt Zählerstand und Shiny-Chance direkt im Spiel. Kein Cheat: Es liest nur mit und ändert weder deine Pokémon noch deinen Spielstand.
+
 Irokira ist ein englisches Projekt mit deutscher Unterstützung: Plugin, OBS-Dateien und diese Anleitung gibt es auch auf Deutsch.
-
-Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), genau wie bei einem Shiny.
-
-3DS-Plugin (`.3gx`) für Pokémon Ultrasonne und Ultramond. Kein Cheat: Es liest nur mit und ändert weder deine Pokémon noch deinen Spielstand.
 
 **Was es kann**
 
@@ -44,31 +42,17 @@ Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), g
 | Ultrasonne | Update 1.2 | ✅ getestet | ✅ getestet |
 | Ultramond | Update 1.2 | ✅ getestet | ✅ getestet |
 | Ultrasonne / Ultramond | 1.0 (ohne Update) | nicht getestet | ✅ getestet |
-| Ultrasonne / Ultramond | Update 1.1 | nicht unterstützt, Update 1.2 installieren | |
+| Ultrasonne / Ultramond | Update 1.1 | ❌ nicht unterstützt, Update 1.2 installieren | ❌ |
 
-**Bekannte Grenzen**
-
-- Die Shiny-Animation wurde nur im Emulator getestet.
-- SOS-Ketten wurden im Spiel bis 11 Helfer getestet, längere nur mit automatischen Tests.
-- Nicht getestet auf Geräten ohne „New“ im Namen (3DS, 3DS XL, 2DS).
-- Gewöhnliche Pokémon in Ultrapforten zeigen die normale Chance, nicht ihre echte, viel höhere.
-- Solange „An OBS senden“ an ist, kann sich das Spiel nicht mit anderen Spielern verbinden.
-
-**Geplant**
-
-- Eier automatisch zählen
-- Die richtige Chance in Ultrapforten
-- Weitere Spiele: Sonne und Mond, X und Y, Omega Rubin und Alpha Saphir
-
-**Du kannst helfen:** Melde Fehler mit `log.txt` in einem [Issue](../../issues). Besonders willkommen sind Tests auf einem 3DS ohne „New“ und Berichte von SOS-Ketten über 11 Helfer.
+Was noch ungetestet ist oder nicht geht: [Bekannte Grenzen](#8-bekannte-grenzen-pläne-und-mithelfen).
 
 **Schnellstart** (für einen gemoddeten 3DS mit Luma3DS 13+ oder Nexus3DS)
 
 1. Kopiere [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) auf der SD-Karte nach `luma/plugins/00040000001B5000/` (Ultrasonne) oder `luma/plugins/00040000001B5100/` (Ultramond), als einzige `.3gx` dort.
 2. Öffne das Rosalina-Menü (**L + Steuerkreuz runter + Select**), stelle **Plugin Loader** auf **Enabled** und wähle **Save settings**.
-3. Starte das Spiel und drücke **L + Start**.
+3. Starte das Spiel. Steht oben links „Irokira: keine Jagd (L + Start)“, läuft es. Mit **L + Start** legst du los.
 
-Neu dabei oder im Emulator? Folge der ausführlichen Anleitung unten.
+Lädt bei Nexus3DS ein anderes oder gar kein Plugin: Halte beim Spielstart **Select** gedrückt und wähle `Irokira.3gx`. Neu dabei oder im Emulator? Folge der ausführlichen Anleitung unten.
 
 **Die beiden Dateien zum Herunterladen**
 
@@ -93,17 +77,18 @@ Neu dabei oder im Emulator? Folge der ausführlichen Anleitung unten.
 5. [Bedienung](#5-bedienung)
 6. [Zahlen in OBS anzeigen](#6-zahlen-in-obs-anzeigen) (nur zum Streamen)
 7. [Wenn etwas nicht geht](#7-wenn-etwas-nicht-geht)
+8. [Bekannte Grenzen, Pläne und Mithelfen](#8-bekannte-grenzen-pläne-und-mithelfen)
 
 **Für Entwickler**
 
-8. [Bauen](#8-bauen)
-9. [Quellen und Lizenz](#9-quellen-und-lizenz)
+9. [Bauen](#9-bauen)
+10. [Quellen und Lizenz](#10-quellen-und-lizenz)
 
 ## 1. Vorbereiten
 
 Das brauchst du immer, egal ob 3DS oder Emulator:
 
-1. **Pokémon Ultrasonne oder Ultramond, Version 1.0 (ohne Update) oder Update 1.2.** Du weißt nicht, welche du hast? Richte einfach alles ein: Irokira zeigt dein Spiel und seine Version oben unter **Select → Hilfe / Tasten**. Update 1.1 ist ungetestet.
+1. **Pokémon Ultrasonne oder Ultramond, Version 1.0 (ohne Update) oder Update 1.2.** Du weißt nicht, welche du hast? Richte einfach alles ein: Irokira zeigt dein Spiel und seine Version oben unter **Select → Hilfe / Tasten**. Update 1.1 wird nicht unterstützt, installiere Update 1.2.
 2. **Das Plugin:** Lade [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) herunter.
 
 Auf dem 3DS brauchst du außerdem ein gemoddetes Gerät, wie du das prüfst, steht in Schritt 2.
@@ -443,7 +428,25 @@ Hilft das nicht, schau in `luma/plugins/Irokira/log.txt`. Dort steht auf Englisc
 
 **Klappt es immer noch nicht, oder hast du einen Fehler gefunden?** Schreib ein [Issue](../../issues) und hänge `log.txt` an. Nenne dabei bitte dein Gerät oder den Emulator, das Spiel und die Version von Irokira. Deutsch und Englisch sind beide in Ordnung.
 
-## 8. Bauen
+## 8. Bekannte Grenzen, Pläne und Mithelfen
+
+**Bekannte Grenzen**
+
+- Die Shiny-Animation wurde nur im Emulator getestet.
+- SOS-Ketten wurden im Spiel bis 11 Helfer getestet, längere nur mit automatischen Tests.
+- Nicht getestet auf Geräten ohne „New“ im Namen (3DS, 3DS XL, 2DS).
+- Gewöhnliche Pokémon in Ultrapforten zeigen die normale Chance, nicht ihre echte, viel höhere.
+- Solange „An OBS senden“ an ist, kann sich das Spiel nicht mit anderen Spielern verbinden.
+
+**Geplant**
+
+- Eier automatisch zählen
+- Die richtige Chance in Ultrapforten
+- Weitere Spiele: Sonne und Mond, X und Y, Omega Rubin und Alpha Saphir
+
+**Du kannst helfen:** Melde Fehler mit `log.txt` in einem [Issue](../../issues). Besonders willkommen sind Tests auf einem 3DS ohne „New“ und Berichte von SOS-Ketten über 11 Helfer.
+
+## 9. Bauen
 
 <details>
 <summary>Zeigen, wie man es baut</summary>
@@ -471,7 +474,7 @@ Zum Selberbauen brauchst du [devkitPro](https://devkitpro.org/wiki/Getting_Start
 
 </details>
 
-## 9. Quellen und Lizenz
+## 10. Quellen und Lizenz
 
 Copyright (C) 2026 X-Baxinator-X. Dieses Projekt steht unter der [GNU General Public License v3.0](LICENSE). Du darfst es benutzen, ändern und weitergeben. Gibst du es weiter, muss der Quellcode unter derselben Lizenz dabei sein.
 
@@ -485,7 +488,7 @@ Copyright (C) 2026 X-Baxinator-X. Dieses Projekt steht unter der [GNU General Pu
 | [CTRPluginFramework](https://gitlab.com/thepixellizeross/ctrpluginframework) | Plugin-Gerüst, Teil der `.3gx` | eigene Lizenz, siehe dort `LICENSE.txt` |
 | [libctru](https://github.com/devkitPro/libctru) | 3DS-Bibliothek, Teil der `.3gx` | zlib |
 
-Das Plugin ist mit Hilfe von Claude Code entstanden.
+Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), genau wie bei einem Shiny. Das Plugin ist mit Hilfe von Claude Code entstanden.
 
 Das ist ein inoffizielles Fanprojekt. Es steht in keiner Verbindung zu Nintendo, Game Freak, Creatures oder The Pokémon Company. Pokémon und die Namen der Pokémon sind Marken ihrer Inhaber. Das Projekt enthält keine Spieldateien. Benutzung auf eigene Gefahr.
 

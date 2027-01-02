@@ -21,9 +21,7 @@
   <img src="docs/screenshot.png" alt="Counter in the game, button panel on the touch screen">
 </p>
 
-The name combines the Japanese words *iro* (color) and *kira* (sparkle), just like a shiny.
-
-3DS plugin (`.3gx`) for Pokémon Ultra Sun and Ultra Moon. Not a cheat: it only watches and never changes your Pokémon or your save.
+**A shiny counter that counts by itself.** Irokira is a 3DS plugin (`.3gx`) for Pokémon Ultra Sun and Ultra Moon. It counts every wild encounter and SOS call for you and shows the count and your shiny odds right in the game. Not a cheat: it only watches and never changes your Pokémon or your save.
 
 **What it does**
 
@@ -42,31 +40,17 @@ The name combines the Japanese words *iro* (color) and *kira* (sparkle), just li
 | Ultra Sun | update 1.2 | ✅ tested | ✅ tested |
 | Ultra Moon | update 1.2 | ✅ tested | ✅ tested |
 | Ultra Sun / Ultra Moon | 1.0 (no update) | not tested | ✅ tested |
-| Ultra Sun / Ultra Moon | update 1.1 | not supported, install update 1.2 | |
+| Ultra Sun / Ultra Moon | update 1.1 | ❌ not supported, install update 1.2 | ❌ |
 
-**Known limits**
-
-- The shiny animation was only tested in the emulator.
-- SOS chains were tested in the game up to 11 helpers, longer chains only by automatic tests.
-- Not tested on consoles without "New" in the name (3DS, 3DS XL, 2DS).
-- Ordinary Pokémon in Ultra Wormholes show the normal odds, not their real, much higher ones.
-- While "Send to OBS" is on, the game cannot connect to other players.
-
-**Planned**
-
-- Counting eggs automatically
-- The right odds in Ultra Wormholes
-- More games: Sun and Moon, X and Y, Omega Ruby and Alpha Sapphire
-
-**You can help:** Report bugs with `log.txt` in an [issue](../../issues). Tests on a 3DS without "New" and reports from SOS chains longer than 11 helpers are especially welcome.
+What is untested or not working yet: [Known limits](#8-known-limits-plans-and-how-to-help).
 
 **Quick start** (for a modded 3DS with Luma3DS 13+ or Nexus3DS)
 
 1. Copy [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) to `luma/plugins/00040000001B5000/` (Ultra Sun) or `luma/plugins/00040000001B5100/` (Ultra Moon) on the SD card, as the only `.3gx` there.
 2. Open the Rosalina menu (**L + D-Pad Down + Select**), set **Plugin Loader** to **Enabled** and choose **Save settings**.
-3. Start the game and press **L + Start**.
+3. Start the game. "Irokira: no hunt (L + Start)" at the top left means it works. Press **L + Start** to begin.
 
-New to this, or using the emulator? Follow the full guide below.
+On Nexus3DS, if another plugin or none loads: hold **Select** while the game starts and choose `Irokira.3gx`. New to this, or using the emulator? Follow the full guide below.
 
 **The two files to download**
 
@@ -91,17 +75,18 @@ New to this, or using the emulator? Follow the full guide below.
 5. [Controls](#5-controls)
 6. [Show the numbers in OBS](#6-show-the-numbers-in-obs) (only for streaming)
 7. [Troubleshooting](#7-troubleshooting)
+8. [Known limits, plans and how to help](#8-known-limits-plans-and-how-to-help)
 
 **For developers**
 
-8. [Build](#8-build)
-9. [Sources and license](#9-sources-and-license)
+9. [Build](#9-build)
+10. [Sources and license](#10-sources-and-license)
 
 ## 1. Preparation
 
 You always need this, on the 3DS as well as in the emulator:
 
-1. **Pokémon Ultra Sun or Ultra Moon, version 1.0 (no update) or update 1.2.** Not sure which one you have? Just set everything up: Irokira shows your game and its version at the top of **Select → Help / buttons**. Update 1.1 is untested.
+1. **Pokémon Ultra Sun or Ultra Moon, version 1.0 (no update) or update 1.2.** Not sure which one you have? Just set everything up: Irokira shows your game and its version at the top of **Select → Help / buttons**. Update 1.1 is not supported, install update 1.2.
 2. **The plugin:** Download [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx).
 
 On the 3DS you also need a modded console, step 2 explains how to check.
@@ -434,7 +419,25 @@ If that doesn't help, look at `luma/plugins/Irokira/log.txt`. It shows how far t
 
 **Still stuck, or found a bug?** Open an [issue](../../issues) and attach `log.txt`. Please also write which console or emulator, which game and which version of Irokira you use. English and German are both fine.
 
-## 8. Build
+## 8. Known limits, plans and how to help
+
+**Known limits**
+
+- The shiny animation was only tested in the emulator.
+- SOS chains were tested in the game up to 11 helpers, longer chains only by automatic tests.
+- Not tested on consoles without "New" in the name (3DS, 3DS XL, 2DS).
+- Ordinary Pokémon in Ultra Wormholes show the normal odds, not their real, much higher ones.
+- While "Send to OBS" is on, the game cannot connect to other players.
+
+**Planned**
+
+- Counting eggs automatically
+- The right odds in Ultra Wormholes
+- More games: Sun and Moon, X and Y, Omega Ruby and Alpha Sapphire
+
+**You can help:** Report bugs with `log.txt` in an [issue](../../issues). Tests on a 3DS without "New" and reports from SOS chains longer than 11 helpers are especially welcome.
+
+## 9. Build
 
 <details>
 <summary>Show how to build it</summary>
@@ -462,7 +465,7 @@ To build it yourself you need [devkitPro](https://devkitpro.org/wiki/Getting_Sta
 
 </details>
 
-## 9. Sources and license
+## 10. Sources and license
 
 Copyright (C) 2026 X-Baxinator-X. This project is licensed under the [GNU General Public License v3.0](LICENSE). You may use, change and share it. If you share it, you must include the source code under the same license.
 
@@ -476,7 +479,7 @@ Copyright (C) 2026 X-Baxinator-X. This project is licensed under the [GNU Genera
 | [CTRPluginFramework](https://gitlab.com/thepixellizeross/ctrpluginframework) | plugin framework, part of the `.3gx` | own license, see its `LICENSE.txt` |
 | [libctru](https://github.com/devkitPro/libctru) | 3DS library, part of the `.3gx` | zlib |
 
-The plugin was written with the help of Claude Code.
+The name combines the Japanese words *iro* (color) and *kira* (sparkle), just like a shiny. The plugin was written with the help of Claude Code.
 
 This is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company. Pokémon and the names of Pokémon are trademarks of their owners. The project contains no game files. Use it at your own risk.
 
