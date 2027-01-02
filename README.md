@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/X-Baxinator-X/irokira/releases/latest">⬇ Download</a></b>
+  <b><a href="https://github.com/X-Baxinator-X/irokira/releases/latest">⬇ Download</a> · <a href="https://github.com/X-Baxinator-X/irokira/releases">What's new</a></b>
 </p>
 
 <p align="center">
@@ -21,13 +21,38 @@
   <img src="docs/screenshot.png" alt="Counter in the game, button panel on the touch screen">
 </p>
 
-# English
-
 The name combines the Japanese words *iro* (color) and *kira* (sparkle), just like a shiny.
 
-3DS plugin (`.3gx`) for Pokémon Ultra Sun and Ultra Moon (version 1.0 or update 1.2). It counts wild encounters and SOS calls automatically, eggs by hand. Not a cheat: it only watches and never changes your Pokémon or your save.
+3DS plugin (`.3gx`) for Pokémon Ultra Sun and Ultra Moon. Not a cheat: it only watches and never changes your Pokémon or your save.
 
-**Status:** Ultra Sun and Ultra Moon with update 1.2 were tested on a real 3DS (Nexus3DS) and in the Azahar emulator. Version 1.0 of both games and the shiny animation were only tested in the emulator. SOS chains were tested in the game up to 11 helpers, longer chains only by automatic tests.
+**What it does**
+
+- Counts wild encounters and SOS calls by itself, eggs by hand
+- Shows your target as a big number, plus all wild Pokémon, the SOS chain and the shiny odds
+- Detects the Shiny Charm in your bag
+- Starts a new phase after every shiny and keeps an archive of your finds
+- Shows pace and hunting time, saves after every encounter
+- Sends the numbers to OBS for your stream
+- English and German
+
+**Supported games**
+
+| Game | Version | Real 3DS | Azahar emulator |
+|---|---|---|---|
+| Ultra Sun | update 1.2 | ✅ tested | ✅ tested |
+| Ultra Moon | update 1.2 | ✅ tested | ✅ tested |
+| Ultra Sun / Ultra Moon | 1.0 (no update) | not tested | ✅ tested |
+| Ultra Sun / Ultra Moon | update 1.1 | not supported, install update 1.2 | |
+
+The shiny animation was only tested in the emulator. SOS chains were tested in the game up to 11 helpers, longer chains only by automatic tests.
+
+**Quick start** (for a modded 3DS with Luma3DS 13+ or Nexus3DS)
+
+1. Copy [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) to `luma/plugins/00040000001B5000/` (Ultra Sun) or `luma/plugins/00040000001B5100/` (Ultra Moon) on the SD card, as the only `.3gx` there.
+2. Open the Rosalina menu (**L + D-Pad Down + Select**), set **Plugin Loader** to **Enabled** and choose **Save settings**.
+3. Start the game and press **L + Start**.
+
+New to this, or using the emulator? Follow the full guide below.
 
 **The two files to download**
 
@@ -347,6 +372,13 @@ Once everything is set up, only this is left:
 
 ## 7. Troubleshooting
 
+### Common questions
+
+- **Does it change my save?** No. It only reads what the game shows and writes its own files in `luma/plugins/Irokira/`.
+- **Can I use it together with another plugin?** No. Only one plugin runs per game, so `Irokira.3gx` must be the only `.3gx` in the game's folder.
+- **Can I still trade and battle with others?** Yes, as long as "Send to OBS" is off.
+- **Which game version do I have?** Irokira shows it at the top of **Select → Help / buttons**.
+
 ### On both
 
 | Problem | Solution |
@@ -425,7 +457,3 @@ The plugin was written with the help of Claude Code.
 This is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company. Pokémon and the names of Pokémon are trademarks of their owners. The project contains no game files. Use it at your own risk.
 
 [Back to top](#readme)
-
-# Deutsch
-
-Die deutsche Anleitung steht in [README.de.md](README.de.md).

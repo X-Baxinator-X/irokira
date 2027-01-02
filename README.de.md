@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/X-Baxinator-X/irokira/releases/latest">⬇ Download</a></b>
+  <b><a href="https://github.com/X-Baxinator-X/irokira/releases/latest">⬇ Download</a> · <a href="https://github.com/X-Baxinator-X/irokira/releases">Was ist neu</a></b>
 </p>
 
 <p align="center">
@@ -25,9 +25,36 @@ Irokira ist ein englisches Projekt mit deutscher Unterstützung: Plugin, OBS-Dat
 
 Der Name verbindet die japanischen Wörter *iro* (Farbe) und *kira* (funkeln), genau wie bei einem Shiny.
 
-3DS-Plugin (`.3gx`) für Pokémon Ultrasonne und Ultramond (Version 1.0 oder Update 1.2). Es zählt wilde Begegnungen und SOS-Rufe automatisch, Eier von Hand. Kein Cheat: Es liest nur mit und ändert weder deine Pokémon noch deinen Spielstand.
+3DS-Plugin (`.3gx`) für Pokémon Ultrasonne und Ultramond. Kein Cheat: Es liest nur mit und ändert weder deine Pokémon noch deinen Spielstand.
 
-**Stand:** Ultrasonne und Ultramond mit Update 1.2 wurden auf einem echten 3DS (Nexus3DS) und im Emulator Azahar getestet. Version 1.0 beider Spiele und die Shiny-Animation wurden nur im Emulator getestet. SOS-Ketten wurden im Spiel bis 11 Helfer getestet, längere nur mit automatischen Tests.
+**Was es kann**
+
+- Zählt wilde Begegnungen und SOS-Rufe selbst, Eier von Hand
+- Zeigt dein Ziel-Pokémon als große Zahl, dazu alle wilden Pokémon, die SOS-Kette und die Shiny-Chance
+- Erkennt den Schillerpin in deinem Beutel
+- Beginnt nach jedem Shiny eine neue Phase und führt ein Archiv deiner Funde
+- Zeigt Tempo und Jagdzeit, speichert nach jeder Begegnung
+- Schickt die Zahlen an OBS für deinen Stream
+- Deutsch und Englisch
+
+**Unterstützte Spiele**
+
+| Spiel | Version | Echter 3DS | Emulator Azahar |
+|---|---|---|---|
+| Ultrasonne | Update 1.2 | ✅ getestet | ✅ getestet |
+| Ultramond | Update 1.2 | ✅ getestet | ✅ getestet |
+| Ultrasonne / Ultramond | 1.0 (ohne Update) | nicht getestet | ✅ getestet |
+| Ultrasonne / Ultramond | Update 1.1 | nicht unterstützt, Update 1.2 installieren | |
+
+Die Shiny-Animation wurde nur im Emulator getestet. SOS-Ketten wurden im Spiel bis 11 Helfer getestet, längere nur mit automatischen Tests.
+
+**Schnellstart** (für einen gemoddeten 3DS mit Luma3DS 13+ oder Nexus3DS)
+
+1. Kopiere [`Irokira.3gx`](../../releases/latest/download/Irokira.3gx) auf der SD-Karte nach `luma/plugins/00040000001B5000/` (Ultrasonne) oder `luma/plugins/00040000001B5100/` (Ultramond), als einzige `.3gx` dort.
+2. Öffne das Rosalina-Menü (**L + Steuerkreuz runter + Select**), stelle **Plugin Loader** auf **Enabled** und wähle **Save settings**.
+3. Starte das Spiel und drücke **L + Start**.
+
+Neu dabei oder im Emulator? Folge der ausführlichen Anleitung unten.
 
 **Die beiden Dateien zum Herunterladen**
 
@@ -352,6 +379,13 @@ Ist alles eingerichtet, bleibt nur noch das:
 **Solange das Senden an ist, geht im Spiel kein Funk mit anderen Spielern.** Zum Tauschen oder Kämpfen schalte es aus und starte das Spiel neu.
 
 ## 7. Wenn etwas nicht geht
+
+### Häufige Fragen
+
+- **Ändert es meinen Spielstand?** Nein. Es liest nur mit, was das Spiel zeigt, und schreibt eigene Dateien nach `luma/plugins/Irokira/`.
+- **Geht es zusammen mit einem anderen Plugin?** Nein. Pro Spiel läuft nur ein Plugin, deshalb muss `Irokira.3gx` die einzige `.3gx` im Ordner des Spiels sein.
+- **Kann ich noch mit anderen tauschen und kämpfen?** Ja, solange „An OBS senden“ aus ist.
+- **Welche Spielversion habe ich?** Irokira zeigt sie oben unter **Select → Hilfe / Tasten**.
 
 ### Auf beiden
 
